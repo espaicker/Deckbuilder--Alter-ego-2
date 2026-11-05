@@ -200,6 +200,42 @@ de cada Alter Ego nos decks publicados, taxa de vitória nos torneios
 finalizados (`?oficial=1` considera só os oficiais) e a lista típica de cada
 arquétipo (cartas presentes em pelo menos metade dos decks).
 
+## Página de cada carta
+
+Cada carta tem uma página pública em `/catalogo/<id>`, com os decks que a usam
+e as estatísticas de uso (`GET /api/cards/<id>/stats`, sem dados privados de
+jogadores). Os nomes de cartas no catálogo, no Meta e nos decks são links
+para ela. O JSON de cartas não tem coleção, raridade nem artista, então a
+página não mostra esses campos.
+
+## Edição de decks e histórico de versões
+
+O dono de um deck publicado pode editá-lo pelo botão "Editar deck" (ou por
+`PUT /api/decks/:id`). Regras:
+
+- Só o dono edita (outros usuários recebem 403, visitantes 401, a conta de
+  administrador não edita decks).
+- O Alter Ego é fixo e o `id` do deck não muda; o monte de Drops continua
+  sendo o padrão do Alter Ego (o `drop_pile` enviado é ignorado).
+- A validação é a mesma da publicação; a nota da alteração (opcional) tem até
+  200 caracteres. Salvar sem mudar nada responde 409.
+- Cada edição grava uma versão. A versão 1 é criada implicitamente na primeira
+  edição, com o conteúdo anterior; decks nunca editados mostram uma versão 1
+  virtual.
+
+Endpoints públicos de leitura: `GET /api/decks/:id/versions`,
+`GET /api/decks/:id/versions/:n` e `GET /api/decks/:id/diff?from=&to=`. A
+interface mostra o histórico no detalhe do deck, com comparação entre versões
+(`+ Adicionada`, `− Removida`, `↔ antes → depois`, sem depender só de cor).
+
+### Regra de torneios
+
+Um deck inscrito em torneio que ainda não terminou não pode ser editado (409)
+até o torneio ser finalizado ou cancelado. Limitação: não existe snapshot do
+deck por inscrição. Estatísticas, ranking e perfil leem o conteúdo ATUAL do
+deck, então editar um deck depois que o torneio terminou muda a forma como os
+resultados passados são atribuídos a ele.
+
 ## Impressão de deck como proxy (PDF)
 
 O botão "Gerar PDF de proxies" (aba Resumo) abre uma janela com a folha de

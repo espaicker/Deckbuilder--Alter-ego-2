@@ -8,6 +8,8 @@ import { JWT_SECRET } from "../middleware/auth.js";
 import { CARDS_IMG_DIR } from "../lib/paths.js";
 import { readCardData, writeCardData } from "../lib/cardStore.js";
 import { writeFileAtomicSync } from "../lib/atomicWrite.js";
+import { computeCardStats } from "../lib/cardStats.js";
+import { loadParticipations } from "./meta.js";
 
 const router = Router();
 const uploadImage = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
@@ -26,6 +28,54 @@ publicCardsRouter.get("/", (req, res) => {
   } catch (err) {
     console.error("[cards] public list error:", err);
     res.status(500).json({ error: "Erro ao buscar cartas." });
+  }
+});
+
+// Estatisticas por carta: em memoria por um minuto (desligado nos testes).
+const STATS_CACHE_TTL_MS = process.env.NODE_ENV === "test" ? 0 : 60 * 1000;
+const statsCache = new Map(); // id da carta -> { at, value }
+const STATS_ID_RE = /^[A-Za-z0-9_-]{1,30}$/;
+
+/**
+ * GET /api/cards/:id/stats — estatisticas publicas da carta (sem login).
+ * Nao expoe ids de usuario nem e-mails: so o nome de usuario do autor.
+ */
+publicCardsRouter.get("/:id/stats", (req, res) => {
+  try {
+    const cardId = req.params.id;
+    if (!STATS_ID_RE.test(cardId)) {
+      return res.status(400).json({ error: "ID de carta inválido." });
+    }
+    const cards = readCardData().cards;
+    const card = cards.find((c) => c.id === cardId);
+    if (!card) {
+      return res.status(404).json({ error: "Carta não encontrada." });
+    }
+
+    const cached = statsCache.get(cardId);
+    if (cached && Date.now() - cached.at < STATS_CACHE_TTL_MS) {
+      res.set("Cache-Control", "public, max-age=60");
+      return res.json(cached.value);
+    }
+
+    const communityDecks = req.db.prepare(`
+      SELECT d.id, d.name, u.username AS author, d.alter_ego_id, d.main_deck, d.sideboard, d.created_at
+      FROM community_decks d JOIN users u ON u.id = d.user_id
+      ORDER BY d.created_at DESC, d.id DESC
+    `).all();
+    const value = computeCardStats({
+      cardId,
+      card,
+      communityDecks,
+      deckParticipations: loadParticipations(req.db, false),
+      cardIndex: new Map(cards.map((c) => [c.id, c])),
+    });
+    statsCache.set(cardId, { at: Date.now(), value });
+    res.set("Cache-Control", "public, max-age=60");
+    res.json(value);
+  } catch (err) {
+    console.error("[cards] stats error:", err);
+    res.status(500).json({ error: "Erro ao calcular as estatísticas da carta." });
   }
 });
 

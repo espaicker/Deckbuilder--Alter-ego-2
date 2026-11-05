@@ -95,6 +95,14 @@ export const api = {
 
   getDeck: (id) => request("GET", `/decks/${id}`),
 
+  updateDeck: (id, data) => request("PUT", `/decks/${id}`, data),
+
+  getDeckVersions: (id) => request("GET", `/decks/${id}/versions`),
+
+  getDeckVersion: (id, n) => request("GET", `/decks/${id}/versions/${n}`),
+
+  getDeckDiff: (id, from, to) => request("GET", `/decks/${id}/diff?from=${from}&to=${to}`),
+
   // Tournaments
   getTournaments: () => request("GET", "/tournaments"),
 
@@ -186,6 +194,9 @@ export const api = {
 
   // Metagame publico
   getMeta: (officialOnly = false) => request("GET", officialOnly ? "/meta?oficial=1" : "/meta"),
+
+  // Pagina de cada carta
+  getCardStats: (id) => request("GET", `/cards/${encodeURIComponent(id)}/stats`),
 
   // Profile
   getProfile: (username) => request("GET", `/profile/${encodeURIComponent(username)}`),

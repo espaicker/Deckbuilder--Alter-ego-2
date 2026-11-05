@@ -106,6 +106,24 @@ function tournamentMeta(db, id) {
   };
 }
 
+const SAFE_CARD_ID_RE = /^[A-Za-z0-9_-]{1,30}$/;
+
+function cardMeta(cardIndex, id) {
+  if (!cardIndex || !id || !SAFE_CARD_ID_RE.test(id)) return null;
+  const card = cardIndex.get(id);
+  if (!card) return null;
+  const parts = [card.subtype ? `${card.type} · ${card.subtype}` : card.type];
+  if (Array.isArray(card.colors) && card.colors.length > 0) parts.push(card.colors.join(", "));
+  if (card.cost !== null && card.cost !== undefined) parts.push(`Custo ${card.cost}`);
+  if (card.effect) parts.push(card.effect);
+  return {
+    title: `${card.name} — carta`,
+    description: truncate(parts.filter(Boolean).join(" · ")),
+    image: `/assets/cards/${encodeURIComponent(id)}.jpg`,
+    type: "article",
+  };
+}
+
 /**
  * Metadados da pagina para um caminho da SPA. Caminhos desconhecidos ou
  * recursos inexistentes caem no padrao do site.
@@ -122,6 +140,9 @@ export function resolveOgMeta(pathname, { db, cardIndex } = {}) {
       if (username) meta = profileMeta(db, username);
     } else if (db && (m = path.match(/^\/comunidade\/torneios\/(\d+)$/))) {
       meta = tournamentMeta(db, Number(m[1]));
+    } else if ((m = path.match(/^\/catalogo\/([^/]+)$/))) {
+      const cardId = safeDecode(m[1]);
+      if (cardId) meta = cardMeta(cardIndex, cardId);
     } else if (path === "/comunidade/meta") {
       meta = {
         title: "Metagame — Alter Egos mais jogados",

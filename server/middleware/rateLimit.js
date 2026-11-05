@@ -61,6 +61,13 @@ export const passwordChangeLimiter = makeLimiter({
   message: "Muitas tentativas. Tente novamente em alguns minutos.",
 });
 
+// Edicao de decks publicados (Fase B): 60 edicoes por hora por IP.
+export const deckEditLimiter = makeLimiter({
+  windowMs: 60 * 60 * 1000,
+  max: 60,
+  message: "Muitas edições em pouco tempo. Tente novamente mais tarde.",
+});
+
 // Exclusao de conta (LGPD, Fase 9): acao sensivel e repetivel — limita
 // tentativas de adivinhacao de senha na rota de apagar conta.
 export const accountDeletionLimiter = makeLimiter({

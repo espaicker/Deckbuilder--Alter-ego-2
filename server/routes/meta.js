@@ -14,7 +14,7 @@ export function clearMetaCache() {
   cache.clear();
 }
 
-function loadParticipations(db, officialOnly) {
+export function loadParticipations(db, officialOnly) {
   const officialClause = officialOnly ? "AND t.is_official = 1" : "";
   const rows = db.prepare(`
     SELECT tp.id AS tp_id, cd.main_deck, cd.alter_ego_id,

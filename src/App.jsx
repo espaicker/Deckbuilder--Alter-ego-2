@@ -14,6 +14,8 @@ import AdminPanel from "./components/AdminPanel.jsx";
 import LegalPage from "./components/LegalPage.jsx";
 import ResetPasswordPage from "./components/ResetPasswordPage.jsx";
 import AnalyticsPanel from "./components/AnalyticsPanel.jsx";
+import CardPage from "./components/CardPage.jsx";
+import { cardPath, parseCardPath } from "./lib/cardRoutes.js";
 
 const { mainDeckSize: MAIN_DECK_SIZE, sideboardMaxSize: SIDEBOARD_MAX, dropsPerColor: DROPS_PER_COLOR, maxCopies: MAX_COPIES } = DECK_RULES;
 
@@ -263,7 +265,7 @@ export default function DeckBuilder() {
     if (path === "/deck/drops") return "resumo";
     if (path === "/deck/resumo") return "resumo";
     if (path === "/deck/alterego" || path === "/deck" || path.startsWith("/deck")) return "alterego";
-    if (path === "/catalogo") return "catalogo";
+    if (path === "/catalogo" || path.startsWith("/catalogo/")) return "catalogo";
     if (path.startsWith("/comunidade")) return "comunidade";
     if (path.startsWith("/admin")) return "admin";
     return "inicio";
@@ -285,6 +287,8 @@ export default function DeckBuilder() {
   }, []);
 
   const [tab, setTabInternal] = useState(() => getTabFromPath(location.pathname));
+  // Id da carta quando a URL é /catalogo/<id>; null no catálogo normal.
+  const openCardId = parseCardPath(location.pathname);
 
   // Sync tab with URL
   function setTab(newTab) {
@@ -929,7 +933,16 @@ export default function DeckBuilder() {
           </section>
         )}
 
-        {tab === "catalogo" && (
+        {tab === "catalogo" && openCardId && (
+          <CardPage
+            cardId={openCardId}
+            flashToast={flashToast}
+            onBack={() => navigate("/catalogo")}
+            onOpenDeck={(path) => navigate(path)}
+          />
+        )}
+
+        {tab === "catalogo" && !openCardId && (
           <section className="ab-section">
             <h1 className="ab-section-title">Buscar Cartas</h1>
             <p className="ab-section-sub">
@@ -1028,6 +1041,9 @@ export default function DeckBuilder() {
                   <div className="ab-card-controls">
                     <button className="ab-preview-btn" onClick={() => setPreviewCard(card)}>
                       Ver carta
+                    </button>
+                    <button className="ab-preview-btn" onClick={() => navigate(cardPath(card.id))}>
+                      Ver página
                     </button>
                   </div>
                 </div>

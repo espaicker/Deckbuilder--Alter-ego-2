@@ -6,6 +6,8 @@ import { storage, safeJsonParse } from "./lib/storage.js";
 import { escapeHtml, escapeRegExp, safeCardImagePath, truncateString } from "./lib/sanitize.js";
 import { COLOR_HEX, SUBTYPE_COLORS, DROP_IMAGE_ID, MAX_DECK_NAME_LENGTH } from "./lib/constants.js";
 import { accentStyle } from "./lib/colorAccent.js";
+import HomeHero from "./components/HomeHero.jsx";
+import AlterEgoPicker from "./components/AlterEgoPicker.jsx";
 import { useAuth } from "./hooks/useAuth.js";
 import { useCardData } from "./hooks/useCardData.jsx";
 import { printWhenImagesLoaded } from "./lib/printPopup.js";
@@ -314,7 +316,6 @@ export default function DeckBuilder() {
   const [filterSubtype, setFilterSubtype] = useState("Todos");
   const [filterColor, setFilterColor] = useState("Todas");
   const [search, setSearch] = useState("");
-  const [expandedId, setExpandedId] = useState(null);
   const [savedDecks, setSavedDecks] = useState([]);
   const [deckName, setDeckName] = useState("");
   const [toast, setToast] = useState(null);
@@ -778,11 +779,11 @@ export default function DeckBuilder() {
         />
       )}
 
-      <header className="ab-hud">
+      <header className="ab-hud ab-ink-texture">
         <div className="ab-hud-top">
           <div className="ab-logo">
             <span className="ab-logo-mark">
-              <AtomIcon size={20} color="var(--accent)" />
+              <AtomIcon size={20} color="var(--spark)" />
             </span>
             <div>
               <div className="ab-logo-title">FORJA DE ALTER EGOS</div>
@@ -904,34 +905,15 @@ export default function DeckBuilder() {
 
       <main className="ab-main">
         {tab === "inicio" && (
-          <section className="ab-homepage">
-            <div className="ab-homepage-content">
-              <span className="ab-homepage-icon">
-                <AtomIcon size={40} color="var(--accent)" />
-              </span>
-              <h1 className="ab-homepage-title">ALTER EGO</h1>
-              <p className="ab-homepage-subtitle">Busque cartas ou inicie a criação de um deck.</p>
-              <div className="ab-homepage-search">
-                <input
-                  className="ab-input ab-homepage-input"
-                  placeholder="Pesquisar carta..."
-                  value={catalogSearch}
-                  onChange={(e) => setCatalogSearch(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && catalogSearch.trim()) {
-                      setTab("catalogo");
-                    }
-                  }}
-                />
-              </div>
-              <button
-                className="ab-link-btn ab-homepage-advanced"
-                onClick={() => setTab("catalogo")}
-              >
-                Busca avançada →
-              </button>
-            </div>
-          </section>
+          <HomeHero
+            alterEgos={alterEgos}
+            selectedId={alterEgoId}
+            onChoose={chooseAlterEgo}
+            onMontarDeck={() => setTab("alterego")}
+            search={catalogSearch}
+            onSearchChange={setCatalogSearch}
+            onSearchSubmit={() => setTab("catalogo")}
+          />
         )}
 
         {tab === "catalogo" && openCardId && (
@@ -1054,53 +1036,13 @@ export default function DeckBuilder() {
         )}
 
         {tab === "alterego" && (
-          <section className="ab-section">
-            <h1 className="ab-section-title">Escolha seu Alter Ego</h1>
-            <p className="ab-section-sub">
-              Ele define as cores permitidas no seu deck e não ocupa espaço nele.
-            </p>
-            <div className="ab-ae-grid">
-              {alterEgos.map((ae) => (
-                <button
-                  key={ae.id}
-                  className={`ab-ae-card ${alterEgoId === ae.id ? "is-selected" : ""}`}
-                  style={{
-                    "--c1": COLOR_HEX[ae.colors[0]],
-                    "--c2": COLOR_HEX[ae.colors[1] || ae.colors[0]],
-                  }}
-                  onClick={() => chooseAlterEgo(ae.id)}
-                >
-                  <div className="ab-ae-card-top">
-                    <ColorDots colors={ae.colors} />
-                    <span className="ab-ae-id">{ae.id}</span>
-                  </div>
-                  <CardArt id={ae.id} className="ab-ae-art" />
-                  <div className="ab-ae-name">{ae.name}</div>
-                  <div className="ab-ae-stats">
-                    <span>VIDA {ae.attributes.vida}</span>
-                    <span>ATQ {ae.attributes.ataque}</span>
-                    <span>DEF {ae.attributes.defesa}</span>
-                  </div>
-                  <div
-                    className="ab-ae-effect-wrap"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setExpandedId(expandedId === ae.id ? null : ae.id);
-                    }}
-                  >
-                    <div
-                      className={`ab-ae-effect ${expandedId === ae.id ? "is-expanded" : ""}`}
-                    >
-                      {ae.effect}
-                    </div>
-                    <span className="ab-ae-effect-toggle">
-                      {expandedId === ae.id ? "mostrar menos ▲" : "mostrar mais ▼"}
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </section>
+          <AlterEgoPicker
+            alterEgos={alterEgos}
+            selectedId={alterEgoId}
+            onChoose={chooseAlterEgo}
+            onMontarDeck={() => setTab("deck")}
+            CardArt={CardArt}
+          />
         )}
 
         {tab === "deck" && !alterEgo && (

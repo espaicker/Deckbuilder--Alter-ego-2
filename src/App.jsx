@@ -5,6 +5,7 @@ import { DECK_RULES, attackDefenseAverages, colorBreakdown, colorsSubset, combin
 import { storage, safeJsonParse } from "./lib/storage.js";
 import { escapeHtml, escapeRegExp, safeCardImagePath, truncateString } from "./lib/sanitize.js";
 import { COLOR_HEX, SUBTYPE_COLORS, DROP_IMAGE_ID, MAX_DECK_NAME_LENGTH } from "./lib/constants.js";
+import { accentStyle } from "./lib/colorAccent.js";
 import { useAuth } from "./hooks/useAuth.js";
 import { useCardData } from "./hooks/useCardData.jsx";
 import { printWhenImagesLoaded } from "./lib/printPopup.js";
@@ -763,7 +764,7 @@ export default function DeckBuilder() {
   return (
     <div
       className="ab-app"
-      style={{ "--accent": accent, "--accent2": accent2 }}
+      style={{ "--accent": accent, "--accent2": accent2, ...accentStyle(alterEgo) }}
     >
       
 

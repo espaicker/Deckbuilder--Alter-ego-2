@@ -3,35 +3,69 @@
    ============================================================ */
 
 :root {
-  --yellow: #ffce00;
-  --red: #e62429;
-  --blue: #203567;
-  --bg-color: #121212;
-  --surface-color: #1e1e1e;
-  --text-color: #f1f1f1;
-  --border-color: #444444;
+  /* Tokens do redesenho "Papel & Tinta" (design/design-tokens.css) */
+  --ink: #0f0f0f;          /* preto de tinta (fundos escuros, texto sobre acento) */
+  --cream: #fbf8ec;        /* papel (texto sobre tinta, seções claras) */
+  --paper: #fbf8ec;
+  --on-paper: #0f0f0f;
+  --spark: #f0641e;        /* laranja de ação do site (botões principais, links) */
+  --surface: #121212;      /* área de trabalho do deck builder */
+  --panel-color: #1b1b1b;
+  --hair-color: #2c2c2c;   /* linhas finas */
+  --muted: #a8a8a0;
+
+  /* cores do jogo -> acento (texto sobre elas sempre var(--ink)) */
+  --c-vermelho: #ff3b24;
+  --c-verde: #22d45a;
+  --c-azul: #1e90ff;
+  --c-amarelo: #ffd400;
+  --c-roxo: #a25bff;
+
+  /* acento ativo = cores do Alter Ego escolhido (definido por JS em .ab-app) */
+  --ac: var(--c-azul);
+  --ac2: var(--c-vermelho);
+
+  /* tipografia */
+  --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; /* 800/900, caixa alta */
+  --body: 'Schibsted Grotesk', system-ui, sans-serif;                     /* 400/600 */
+
+  /* movimento */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.2, .85, .25, 1.12);
+
+  /* ---- Compatibilidade: variáveis antigas apontando para os novos tokens.
+     Removidas aos poucos nas etapas seguintes para não quebrar o app. ---- */
+  --yellow: var(--spark);
+  --red: var(--c-vermelho);
+  --blue: var(--c-azul);
+  --bg-color: var(--ink);
+  --surface-color: var(--panel-color);
+  --text-color: var(--cream);
+  --border-color: var(--hair-color);
   --shadow-color: #000000;
-  --border: 4px solid var(--border-color);
+  --border: 1px solid var(--hair-color);
 }
 
 .ab-app {
-  --bg: var(--bg-color);
-  --panel: var(--surface-color);
-  --panel-raised: #2a2a2a;
-  --hair: var(--border-color);
-  --text: var(--text-color);
-  --text-muted: #a1a1aa;
-  --accent: var(--yellow);
-  --accent2: var(--red);
+  --bg: var(--ink);
+  --panel: var(--panel-color);
+  --panel-raised: #242424;
+  --hair: var(--hair-color);
+  --text: var(--cream);
+  --text-muted: var(--muted);
+  --accent: var(--spark);
+  --accent2: var(--ac);
 
   background: var(--bg);
   color: var(--text);
-  font-family: 'Oswald', sans-serif;
+  font-family: var(--body);
   min-height: 100%;
   width: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  /* --ac / --ac2 recebem a cor do Alter Ego via style inline; transição suave */
+  transition: background-color .4s var(--ease-out);
 }
 
 /* ---------- LOADING & TOAST ---------- */

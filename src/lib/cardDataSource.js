@@ -27,7 +27,22 @@ export function isValidCardData(data) {
  * JSON invalido, formato invalido ou timeout) devolve o `fallback`.
  * @returns {Promise<{ data: object, source: "api" | "bundled" }>}
  */
-export async function fetchCardData({ fallback, fetchImpl = globalThis.fetch, timeoutMs = 5000, url = CARDS_ENDPOINT } = {}) {
+/** Token de login guardado pelo app (admin ou jogador), se houver. */
+export function storedAuthToken() {
+  try {
+    return typeof localStorage !== "undefined" ? localStorage.getItem("deckbuilder:auth_token") : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchCardData({
+  fallback,
+  fetchImpl = globalThis.fetch,
+  timeoutMs = 5000,
+  url = CARDS_ENDPOINT,
+  getToken = storedAuthToken,
+} = {}) {
   const bundled = { data: fallback, source: "bundled" };
   if (typeof fetchImpl !== "function") return bundled;
 
@@ -41,7 +56,11 @@ export async function fetchCardData({ fallback, fetchImpl = globalThis.fetch, ti
   });
 
   const request = (async () => {
-    const res = await fetchImpl(url, { signal: controller?.signal, headers: { Accept: "application/json" } });
+    // Com o token de admin, a API devolve tambem as cartas ocultas.
+    const headers = { Accept: "application/json" };
+    const token = getToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetchImpl(url, { signal: controller?.signal, headers });
     if (!res || res.status !== 200) return null;
     const data = await res.json();
     return isValidCardData(data) ? data : null;

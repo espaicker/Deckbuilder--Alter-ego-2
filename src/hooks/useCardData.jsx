@@ -1,6 +1,10 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import BUNDLED_CARD_DATA from "../data/modelo_cartas.json";
+import BUNDLED_RAW_CARD_DATA from "../data/modelo_cartas.json";
 import { fetchCardData } from "../lib/cardDataSource.js";
+import { withoutHidden } from "../lib/cardVisibility.js";
+
+// Cartas ocultas nunca entram no fallback embutido (so a API as entrega, e so ao admin).
+const BUNDLED_CARD_DATA = withoutHidden(BUNDLED_RAW_CARD_DATA);
 
 /**
  * Dados das cartas para o app inteiro. Comeca com o JSON embutido no build e,

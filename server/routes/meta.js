@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { buildPublicMeta } from "../lib/metaAnalytics.js";
+import { buildPublicMeta, stripHiddenFromMeta } from "../lib/metaAnalytics.js";
+import { hiddenCardIds } from "../../src/lib/cardVisibility.js";
 import { readCardData } from "../lib/cardStore.js";
 
 const router = Router();
@@ -57,11 +58,18 @@ router.get("/", (req, res) => {
     const deckParticipations = loadParticipations(req.db, officialOnly);
 
     let cardIndex = new Map();
+    let hiddenIds = new Set();
     try {
-      cardIndex = new Map(readCardData().cards.map((c) => [c.id, c]));
+      const cardData = readCardData();
+      cardIndex = new Map(cardData.cards.map((c) => [c.id, c]));
+      hiddenIds = hiddenCardIds(cardData);
     } catch { /* sem dados de cartas: usa os ids */ }
 
-    const value = { scope, ...buildPublicMeta({ communityDecks, deckParticipations, cardIndex }) };
+    // Metagame e publico: cartas ocultas ficam de fora (nome, id e numeros).
+    const value = {
+      scope,
+      ...stripHiddenFromMeta(buildPublicMeta({ communityDecks, deckParticipations, cardIndex }), hiddenIds),
+    };
     cache.set(scope, { at: Date.now(), value });
     res.set("Cache-Control", "public, max-age=60");
     res.json(value);

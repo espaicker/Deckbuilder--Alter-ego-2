@@ -236,6 +236,52 @@ deck por inscrição. Estatísticas, ranking e perfil leem o conteúdo ATUAL do
 deck, então editar um deck depois que o torneio terminou muda a forma como os
 resultados passados são atribuídos a ele.
 
+## Como enviar mudanças para o GitHub (passo a passo fácil)
+
+Duas pastas guardam o seu trabalho de forma diferente: o admin local grava as
+cartas em `server/cards/` e `server/assets/cards/`, que o Git **ignora**. Por
+isso, editar uma carta no admin não basta para ela subir.
+
+1. **Editou cartas no admin local?** Dê dois cliques em
+   `sincronizar-cartas.bat`. Ele copia cartas novas, textos alterados e artes
+   novas para `src/data/` e `public/assets/cards/`, e mostra o que mudou.
+   (Cartas que você deixou ocultas no admin local não são copiadas.)
+2. **Dê dois cliques em `subir.bat`.** Ele mostra o que mudou, salva em um
+   commit (você escreve uma frase), junta com o que já está no GitHub e envia.
+   Se o GitHub tiver mudanças que você não tem (por exemplo, um PR aceito pelo
+   site), ele as junta sozinho antes de enviar, sem apagar nada.
+
+Se o `subir.bat` avisar de conflito, nada é enviado e nada se perde; rode
+`git rebase --abort` e peça ajuda com uma foto da tela.
+
+Opções do primeiro passo (rodando `node tools/sincronizarCartas.js`):
+`--simular` (só mostra), `--com-ocultas` (leva o estado oculto) e
+`--incluir-remocoes` (apaga do projeto as cartas removidas no admin local).
+
+## Cartas ocultas (só o admin vê)
+
+No painel admin, aba Cartas, o botão **Ocultar** tira uma carta da vista dos
+usuários sem excluí-la. Ela continua guardada no JSON de cartas (com
+`"hidden": true`) e só o administrador logado a enxerga, marcada como
+**Oculta**. O botão vira **Mostrar** para reverter. Também dá para ocultar ao
+criar ou editar a carta (caixa "Ocultar dos usuários") e filtrar a lista por
+"Só ocultas".
+
+Para quem não é admin, uma carta oculta:
+
+- some de `GET /api/cards` (catálogo e deck builder);
+- responde 404 em `/api/cards/<id>/stats` e na página `/catalogo/<id>`, e cai
+  na prévia padrão ao colar o link (sem nome nem imagem);
+- não pode entrar em decks novos nem editados (o servidor a trata como
+  inexistente); decks já publicados com ela continuam no ar, sem mostrá-la;
+- não aparece no metagame público (um Alter Ego oculto sai dos arquétipos);
+- não vai dentro do JavaScript do site: o build (`tools/stripHiddenCards.js`)
+  e o fallback do frontend descartam as cartas ocultas do JSON embutido.
+
+Limite conhecido: a **imagem** da carta (`/assets/cards/<id>.jpg`) continua
+acessível por quem souber o endereço exato, porque imagens são servidas sem
+login. Para cartas ainda secretas, só envie a imagem quando for liberá-la.
+
 ## Impressão de deck como proxy (PDF)
 
 O botão "Gerar PDF de proxies" (aba Resumo) abre uma janela com a folha de

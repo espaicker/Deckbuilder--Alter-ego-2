@@ -2,6 +2,7 @@ import { Router } from "express";
 import { requireAuth, optionalAuth } from "../middleware/auth.js";
 import { validateDeck, createCardIndex, standardDropPile } from "../../src/lib/deckRules.js";
 import { readCardData } from "../lib/cardStore.js";
+import { withoutHidden } from "../../src/lib/cardVisibility.js";
 import { deckEditLimiter } from "../middleware/rateLimit.js";
 import { diffDecks } from "../../src/lib/deckDiff.js";
 import {
@@ -21,7 +22,8 @@ const MAX_CHANGE_NOTE_LENGTH = 200;
  * regras do front-end.
  */
 function loadCardData() {
-  const data = readCardData();
+  // Cartas ocultas nao existem para quem monta/publica decks (o admin nao publica).
+  const data = withoutHidden(readCardData());
   return { cardIndex: createCardIndex(data.cards), colors: data.colors };
 }
 

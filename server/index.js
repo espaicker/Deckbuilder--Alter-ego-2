@@ -13,6 +13,7 @@ import { seedDataDir } from "./lib/seedData.js";
 import { resolveBackupConfig, startBackupSchedule } from "./lib/backup.js";
 import { resolveTrustProxy, resolveCorsOptions, securityHeaders } from "./middleware/security.js";
 import { readCardData } from "./lib/cardStore.js";
+import { withoutHidden } from "../src/lib/cardVisibility.js";
 import { resolveOgMeta, renderHtmlWithMeta, resolveSiteUrl, DEFAULT_META } from "./lib/ogTags.js";
 import metaRoutes from "./routes/meta.js";
 import authRoutes from "./routes/auth.js";
@@ -108,7 +109,8 @@ if (existsSync(DIST_DIR)) {
   const sendIndex = (req, res) => {
     let cardIndex = null;
     try {
-      cardIndex = new Map(readCardData().cards.map((c) => [c.id, c]));
+      // Previa de link e publica: so cartas visiveis (uma oculta cai no padrao).
+      cardIndex = new Map(withoutHidden(readCardData()).cards.map((c) => [c.id, c]));
     } catch { /* sem dados de cartas: usa os ids */ }
     const meta = resolveOgMeta(req.path, { db, cardIndex });
     res.set("Cache-Control", "no-cache");

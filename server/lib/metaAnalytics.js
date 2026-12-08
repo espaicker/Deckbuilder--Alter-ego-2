@@ -230,3 +230,25 @@ export function buildPublicMeta({ communityDecks = [], deckParticipations = [], 
     top_cards: topCards,
   };
 }
+
+/**
+ * Tira do metagame publico tudo que diz respeito a cartas ocultas: Alter Egos
+ * ocultos saem dos arquetipos, e cartas ocultas saem das listas tipicas e do
+ * ranking de cartas. Os percentuais dos demais ficam como estavam.
+ *
+ * @param {Object} meta - resultado de buildPublicMeta
+ * @param {Set<string>} hiddenIds - ids das cartas ocultas
+ */
+export function stripHiddenFromMeta(meta, hiddenIds) {
+  if (!meta || !hiddenIds || hiddenIds.size === 0) return meta;
+  return {
+    ...meta,
+    archetypes: (meta.archetypes || [])
+      .filter((a) => !hiddenIds.has(a.alter_ego_id))
+      .map((a) => ({
+        ...a,
+        typical_list: (a.typical_list || []).filter((c) => !hiddenIds.has(c.card_id)),
+      })),
+    top_cards: (meta.top_cards || []).filter((c) => !hiddenIds.has(c.card_id)),
+  };
+}

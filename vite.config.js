@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { resolve, join } from "path";
 import { createReadStream, statSync } from "fs";
 import { resolvePaths } from "./server/lib/paths.js";
+import { stripHiddenCards } from "./tools/stripHiddenCards.js";
 
 // /assets/(cards|avatars)/<nome> com nome restrito (sem barras nem "..").
 const DATA_ASSET_RE = /^\/assets\/(cards|avatars)\/([A-Za-z0-9_-]+\.(jpg|jpeg|png|webp))$/;
@@ -52,7 +53,7 @@ export default defineConfig(({ mode }) => {
   const paths = resolvePaths(loadEnv(mode, process.cwd(), ""));
 
   return {
-    plugins: [react(), dataDirAssets(paths)],
+    plugins: [stripHiddenCards(), react(), dataDirAssets(paths)],
     base: "/",
     build: {
       rollupOptions: {

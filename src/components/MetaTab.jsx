@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { cardPath } from "../lib/cardRoutes.js";
 import { api } from "../lib/api.js";
 import { COLOR_HEX } from "../lib/constants.js";
 import { subtabPath } from "../lib/communityRoutes.js";
@@ -61,7 +63,7 @@ function ArchetypeRow({ a, open, onToggle }) {
               <div className="ab-sidebar-group-title">Lista típica (cartas em 50% ou mais dos decks)</div>
               {a.typical_list.map((c) => (
                 <div key={c.card_id} className="ab-sidebar-row">
-                  <span className="ab-sidebar-name">{c.name}</span>
+                  <Link className="ab-sidebar-name ab-card-namelink" to={cardPath(c.card_id)}>{c.name}</Link>
                   <span className="ab-meta-muted">{c.inclusion}% dos decks</span>
                   <span className="ab-sidebar-qty">×{c.avg_qty}</span>
                 </div>
@@ -154,7 +156,7 @@ export default function MetaTab({ flashToast }) {
               <h2 className="ab-sidebar-title ab-sidebar-title-spaced">Cartas mais usadas</h2>
               {meta.top_cards.map((c) => (
                 <div key={c.card_id} className="ab-sidebar-row">
-                  <span className="ab-sidebar-name">{c.name}</span>
+                  <Link className="ab-sidebar-name ab-card-namelink" to={cardPath(c.card_id)}>{c.name}</Link>
                   <span className="ab-meta-muted">{c.percent}% dos decks</span>
                   <span className="ab-sidebar-qty"><WinRate value={c.win_rate} lowSample={c.low_sample} /></span>
                 </div>

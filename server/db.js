@@ -218,6 +218,27 @@ export async function initDb({ dbPath = DB_PATH, saveDelayMs = process.env.DB_SA
     CREATE INDEX IF NOT EXISTS idx_community_decks_alter_ego
       ON community_decks(alter_ego_id);
 
+    -- Historico de versoes de decks publicados (Fase B). A versao 1 e criada
+    -- sob demanda na primeira edicao. As FKs ficam desligadas em runtime
+    -- (export() do sql.js reseta PRAGMAs): quem apaga o deck apaga as versoes.
+    CREATE TABLE IF NOT EXISTS deck_versions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      deck_id INTEGER NOT NULL,
+      version_number INTEGER NOT NULL,
+      name TEXT NOT NULL,
+      alter_ego_id TEXT NOT NULL,
+      main_deck TEXT NOT NULL,
+      sideboard TEXT NOT NULL DEFAULT '{}',
+      description TEXT DEFAULT '',
+      change_note TEXT DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (deck_id) REFERENCES community_decks(id) ON DELETE CASCADE,
+      UNIQUE (deck_id, version_number)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_deck_versions_deck
+      ON deck_versions(deck_id);
+
     CREATE TABLE IF NOT EXISTS tournaments (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,

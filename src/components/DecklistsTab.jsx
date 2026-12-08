@@ -1,7 +1,10 @@
 import { useState, useEffect, useMemo } from "react";
+import { Link } from "react-router-dom";
+import { cardPath } from "../lib/cardRoutes.js";
 import { api } from "../lib/api.js";
 import { COLOR_HEX } from "../lib/constants.js";
-import { DECK_RULES, countEntries, createCardIndex, colorBreakdown, costCurve, attackDefenseAverages, standardDropPile } from "../lib/deckRules.js";
+import { DECK_RULES, countEntries, createCardIndex, colorBreakdown, costCurve, attackDefenseAverages, standardDropPile, colorsSubset, validateDeck } from "../lib/deckRules.js";
+import { diffDecks } from "../lib/deckDiff.js";
 import { useCardData } from "../hooks/useCardData.jsx";
 import { deckPath } from "../lib/communityRoutes.js";
 import { shareLink } from "../lib/share.js";
@@ -87,7 +90,7 @@ function CardGroups({ groups }) {
         {groups[type].map(({ card, qty }) => (
           <div key={card.id} className="ab-sidebar-row">
             <span className="ab-sidebar-dot" style={{ background: COLOR_HEX[card.colors[0]] }} />
-            <span className="ab-sidebar-name">{card.name}</span>
+            <Link className="ab-sidebar-name ab-card-namelink" to={cardPath(card.id)}>{card.name}</Link>
             <span className="ab-sidebar-qty">×{qty}</span>
           </div>
         ))}
@@ -387,6 +390,321 @@ function PublishForm({ alterEgo, mainDeck, sideboard, onPublish, onCancel }) {
   );
 }
 
+function EditRows({ entries, cardIndex, onChange, label }) {
+  const rows = Object.entries(entries)
+    .map(([id, qty]) => ({ id, qty, card: cardIndex.get(id) }))
+    .sort((a, b) => (a.card?.name || a.id).localeCompare(b.card?.name || b.id));
+  if (rows.length === 0) return <p className="ab-deckedit-empty">Nenhuma carta.</p>;
+  return (
+    <ul className="ab-deckedit-rows">
+      {rows.map(({ id, qty, card }) => (
+        <li key={id} className="ab-deckedit-row">
+          {card ? (
+            <Link className="ab-deckedit-name ab-card-namelink" to={cardPath(id)}>{card.name}</Link>
+          ) : (
+            <span className="ab-deckedit-name">{id}</span>
+          )}
+          <span className="ab-deckedit-qty">
+            <button
+              type="button"
+              className="ab-btn ab-btn-ghost ab-deckedit-step"
+              aria-label={`Diminuir ${card?.name || id} (${label})`}
+              onClick={() => onChange(id, qty - 1)}
+            >−</button>
+            <input
+              className="ab-input ab-deckedit-num"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={DECK_RULES.maxCopies}
+              value={qty}
+              aria-label={`Quantidade de ${card?.name || id} (${label})`}
+              onChange={(e) => onChange(id, Number.parseInt(e.target.value, 10) || 0)}
+            />
+            <button
+              type="button"
+              className="ab-btn ab-btn-ghost ab-deckedit-step"
+              aria-label={`Aumentar ${card?.name || id} (${label})`}
+              onClick={() => onChange(id, qty + 1)}
+            >+</button>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function DeckEditForm({ deck, onSaved, onCancel }) {
+  const cardIndex = useCardIndex();
+  const alterEgo = cardIndex.get(deck.alter_ego_id);
+  const [name, setName] = useState(deck.name);
+  const [description, setDescription] = useState(deck.description || "");
+  const [note, setNote] = useState("");
+  const [mainDeck, setMainDeck] = useState(deck.main_deck || {});
+  const [sideboard, setSideboard] = useState(deck.sideboard || {});
+  const [pickId, setPickId] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+  const [serverIssues, setServerIssues] = useState(null);
+
+  const candidates = useMemo(() => {
+    if (!alterEgo) return [];
+    return [...cardIndex.values()]
+      .filter((card) => card.type !== "Alter Ego" && card.type !== "Drop" && colorsSubset(card.colors, alterEgo.colors))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [cardIndex, alterEgo]);
+
+  const issues = validateDeck({ alterEgo, mainDeck, sideboard, cardIndex });
+  const changed = diffDecks(deck, { main_deck: mainDeck, sideboard }).hasChanges
+    || name.trim() !== deck.name
+    || description.trim() !== (deck.description || "").trim();
+
+  function setQty(setter) {
+    return (id, qty) => setter((prev) => {
+      const next = { ...prev };
+      const clamped = Math.max(0, Math.min(DECK_RULES.maxCopies, qty));
+      if (clamped === 0) delete next[id];
+      else next[id] = clamped;
+      return next;
+    });
+  }
+
+  function addPicked(setter) {
+    if (!pickId) return;
+    setter((prev) => ({ ...prev, [pickId]: Math.min(DECK_RULES.maxCopies, (prev[pickId] || 0) + 1) }));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError(null);
+    setServerIssues(null);
+    setSubmitting(true);
+    try {
+      await onSaved({
+        name: name.trim(),
+        alter_ego_id: deck.alter_ego_id,
+        main_deck: mainDeck,
+        sideboard,
+        description: description.trim(),
+        change_note: note.trim(),
+      });
+    } catch (err) {
+      setError(err.message);
+      setServerIssues(Array.isArray(err.issues) ? err.issues : null);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <form className="ab-publish-form ab-deckedit" onSubmit={handleSubmit}>
+      <h3 className="ab-sidebar-group-title">Editar deck — {alterEgo?.name || deck.alter_ego_id}</h3>
+      <label className="ab-deckedit-label" htmlFor="deckedit-name">Nome do deck</label>
+      <input
+        id="deckedit-name"
+        className="ab-input"
+        value={name}
+        onChange={(e) => setName(e.target.value.slice(0, 80))}
+        maxLength={80}
+      />
+      <label className="ab-deckedit-label" htmlFor="deckedit-desc">Descrição</label>
+      <textarea
+        id="deckedit-desc"
+        className="ab-input ab-publish-desc"
+        value={description}
+        onChange={(e) => setDescription(e.target.value.slice(0, 500))}
+        maxLength={500}
+        rows={3}
+      />
+      <label className="ab-deckedit-label" htmlFor="deckedit-note">O que mudou? (opcional)</label>
+      <input
+        id="deckedit-note"
+        className="ab-input"
+        value={note}
+        onChange={(e) => setNote(e.target.value.slice(0, 200))}
+        maxLength={200}
+        placeholder="Ex.: troquei 2 cartas de custo alto"
+      />
+
+      <div className="ab-sidebar-title ab-sidebar-title-spaced">
+        Deck principal ({countEntries(mainDeck)}/{DECK_RULES.mainDeckSize})
+      </div>
+      <EditRows entries={mainDeck} cardIndex={cardIndex} onChange={setQty(setMainDeck)} label="deck principal" />
+
+      <div className="ab-sidebar-title ab-sidebar-title-spaced">
+        Sideboard ({countEntries(sideboard)}/{DECK_RULES.sideboardMaxSize})
+      </div>
+      <EditRows entries={sideboard} cardIndex={cardIndex} onChange={setQty(setSideboard)} label="sideboard" />
+
+      <div className="ab-deckedit-picker">
+        <label className="ab-deckedit-label" htmlFor="deckedit-pick">Adicionar carta</label>
+        <select id="deckedit-pick" className="ab-input" value={pickId} onChange={(e) => setPickId(e.target.value)}>
+          <option value="">Escolha uma carta…</option>
+          {candidates.map((card) => (
+            <option key={card.id} value={card.id}>{card.name} ({card.type})</option>
+          ))}
+        </select>
+        <div className="ab-publish-actions">
+          <button type="button" className="ab-btn ab-btn-ghost" disabled={!pickId} onClick={() => addPicked(setMainDeck)}>
+            Adicionar ao deck
+          </button>
+          <button type="button" className="ab-btn ab-btn-ghost" disabled={!pickId} onClick={() => addPicked(setSideboard)}>
+            Adicionar ao sideboard
+          </button>
+        </div>
+      </div>
+
+      {issues.length > 0 && (
+        <div className="ab-auth-error" role="status">
+          O deck ainda não está válido:
+          <ul className="ab-publish-issues">
+            {issues.map((issue, index) => <li key={index}>{issue}</li>)}
+          </ul>
+        </div>
+      )}
+      {error && (
+        <div className="ab-auth-error" role="alert">
+          {error}
+          {serverIssues && serverIssues.length > 0 && (
+            <ul className="ab-publish-issues">
+              {serverIssues.map((issue, index) => <li key={index}>{issue}</li>)}
+            </ul>
+          )}
+        </div>
+      )}
+      <div className="ab-publish-actions">
+        <button className="ab-btn ab-btn-primary" type="submit" disabled={submitting || issues.length > 0 || !changed || !name.trim()}>
+          {submitting ? "Salvando…" : "Salvar nova versão"}
+        </button>
+        <button className="ab-btn ab-btn-ghost" type="button" onClick={onCancel}>Cancelar</button>
+      </div>
+    </form>
+  );
+}
+
+function DiffSection({ title, section, cardIndex }) {
+  const nameOf = (id) => {
+    const card = cardIndex.get(id);
+    return card ? <Link className="ab-card-namelink" to={cardPath(id)}>{card.name}</Link> : id;
+  };
+  const empty = section.added.length + section.removed.length + section.changed.length === 0;
+  return (
+    <div className="ab-diff-section">
+      <h4 className="ab-sidebar-group-title">{title}</h4>
+      {empty && <p className="ab-diff-none">Nenhuma diferença.</p>}
+      {section.added.length > 0 && (
+        <ul className="ab-diff-list ab-diff-added" aria-label={`${title}: adicionadas`}>
+          {section.added.map((c) => <li key={c.card_id}><span className="ab-diff-tag">+ Adicionada</span> {nameOf(c.card_id)} ×{c.qty}</li>)}
+        </ul>
+      )}
+      {section.removed.length > 0 && (
+        <ul className="ab-diff-list ab-diff-removed" aria-label={`${title}: removidas`}>
+          {section.removed.map((c) => <li key={c.card_id}><span className="ab-diff-tag">− Removida</span> {nameOf(c.card_id)} ×{c.qty}</li>)}
+        </ul>
+      )}
+      {section.changed.length > 0 && (
+        <ul className="ab-diff-list ab-diff-changed" aria-label={`${title}: quantidade alterada`}>
+          {section.changed.map((c) => <li key={c.card_id}><span className="ab-diff-tag">↔ {c.from} → {c.to}</span> {nameOf(c.card_id)}</li>)}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function DiffView({ diff, cardIndex }) {
+  if (!diff.hasChanges) return <p className="ab-diff-none">Nenhuma diferença entre as versões.</p>;
+  return (
+    <div className="ab-diff">
+      <DiffSection title="Deck principal" section={diff.main} cardIndex={cardIndex} />
+      <DiffSection title="Sideboard" section={diff.sideboard} cardIndex={cardIndex} />
+    </div>
+  );
+}
+
+function VersionHistory({ deckId, reloadKey }) {
+  const cardIndex = useCardIndex();
+  const [open, setOpen] = useState(false);
+  const [versions, setVersions] = useState(null);
+  const [error, setError] = useState(null);
+  const [fromV, setFromV] = useState(null);
+  const [toV, setToV] = useState(null);
+  const [diff, setDiff] = useState(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    let cancelled = false;
+    setError(null);
+    api.getDeckVersions(deckId)
+      .then((list) => {
+        if (cancelled) return;
+        setVersions(list);
+        const latest = list[0]?.version_number ?? 1;
+        setToV(latest);
+        setFromV(list[1]?.version_number ?? latest);
+      })
+      .catch((err) => { if (!cancelled) setError(err.message); });
+    return () => { cancelled = true; };
+  }, [open, deckId, reloadKey]);
+
+  useEffect(() => {
+    if (!open || !fromV || !toV) { setDiff(null); return undefined; }
+    let cancelled = false;
+    Promise.all([api.getDeckVersion(deckId, fromV), api.getDeckVersion(deckId, toV)])
+      .then(([a, b]) => { if (!cancelled) setDiff(diffDecks(a, b)); })
+      .catch((err) => { if (!cancelled) setError(err.message); });
+    return () => { cancelled = true; };
+  }, [open, deckId, fromV, toV]);
+
+  return (
+    <div className="ab-versions">
+      <button
+        type="button"
+        className="ab-btn ab-btn-ghost"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        Histórico de versões
+      </button>
+      {open && (
+        <div className="ab-versions-body">
+          {error && <div className="ab-auth-error" role="alert">{error}</div>}
+          {!versions && !error && <p>Carregando versões…</p>}
+          {versions && (
+            <>
+              <ul className="ab-versions-list">
+                {versions.map((v) => (
+                  <li key={v.version_number} className="ab-versions-item">
+                    <strong>Versão {v.version_number}</strong>
+                    {v.is_current && <span className="ab-versions-badge">Atual</span>}
+                    <span className="ab-versions-date">{new Date(`${v.created_at.replace(" ", "T")}Z`).toLocaleString("pt-BR")}</span>
+                    <span className="ab-versions-note">{v.change_note || "Sem nota"}</span>
+                    <span className="ab-versions-counts">Deck {v.main_count} · Sideboard {v.side_count}</span>
+                  </li>
+                ))}
+              </ul>
+              {versions.length > 1 ? (
+                <div className="ab-versions-compare">
+                  <label htmlFor="ver-from">Comparar</label>
+                  <select id="ver-from" className="ab-input" value={fromV ?? ""} onChange={(e) => setFromV(Number(e.target.value))}>
+                    {versions.map((v) => <option key={v.version_number} value={v.version_number}>Versão {v.version_number}</option>)}
+                  </select>
+                  <label htmlFor="ver-to">com</label>
+                  <select id="ver-to" className="ab-input" value={toV ?? ""} onChange={(e) => setToV(Number(e.target.value))}>
+                    {versions.map((v) => <option key={v.version_number} value={v.version_number}>Versão {v.version_number}</option>)}
+                  </select>
+                </div>
+              ) : (
+                <p className="ab-diff-none">Este deck ainda não foi editado.</p>
+              )}
+              {versions.length > 1 && diff && <DiffView diff={diff} cardIndex={cardIndex} />}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const noop = () => {};
 
 export default function CommunityTab({
@@ -401,6 +719,8 @@ export default function CommunityTab({
   // Deck aberto pelo link (/comunidade/decks/:id) que ainda nao esta na lista.
   const [fetchedDeck, setFetchedDeck] = useState(null);
   const [deckStatus, setDeckStatus] = useState("idle"); // idle | loading | missing
+  const [editing, setEditing] = useState(false);
+  const [versionsKey, setVersionsKey] = useState(0);
 
   useEffect(() => {
     loadDecks();
@@ -433,6 +753,7 @@ export default function CommunityTab({
   // Ao abrir outro deck pelo link, sai da comparacao/publicacao.
   useEffect(() => {
     if (deckId) setView("list");
+    setEditing(false);
   }, [deckId]);
 
   async function loadDecks() {
@@ -461,6 +782,15 @@ export default function CommunityTab({
     await api.publishDeck(deckData);
     flashToast("Deck publicado na comunidade!");
     setView("list");
+    loadDecks();
+  }
+
+  async function handleEditSave(id, deckData) {
+    await api.updateDeck(id, deckData);
+    flashToast("Nova versão salva!");
+    setEditing(false);
+    setFetchedDeck(null);
+    setVersionsKey((k) => k + 1);
     loadDecks();
   }
 
@@ -500,6 +830,18 @@ export default function CommunityTab({
     );
   }
 
+  if (deckId && selectedDeck && editing && user && selectedDeck.is_mine) {
+    return (
+      <section className="ab-section">
+        <DeckEditForm
+          deck={selectedDeck}
+          onSaved={(data) => handleEditSave(selectedDeck.id, data)}
+          onCancel={() => setEditing(false)}
+        />
+      </section>
+    );
+  }
+
   if (deckId && selectedDeck) {
     return (
       <section className="ab-section">
@@ -510,13 +852,19 @@ export default function CommunityTab({
           onViewProfile={onViewProfile}
           flashToast={flashToast}
         />
+        <VersionHistory deckId={selectedDeck.id} reloadKey={versionsKey} />
         {user && selectedDeck.is_mine && (
-          <button
-            className="ab-btn ab-btn-ghost ab-delete-btn"
-            onClick={() => handleDelete(selectedDeck.id)}
-          >
-            Remover meu deck
-          </button>
+          <div className="ab-deckedit-actions">
+            <button className="ab-btn ab-btn-primary" onClick={() => setEditing(true)}>
+              Editar deck
+            </button>
+            <button
+              className="ab-btn ab-btn-ghost ab-delete-btn"
+              onClick={() => handleDelete(selectedDeck.id)}
+            >
+              Remover meu deck
+            </button>
+          </div>
         )}
       </section>
     );

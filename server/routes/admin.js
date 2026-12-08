@@ -96,7 +96,8 @@ router.delete("/users/:id", requireAdmin, (req, res) => {
     if (!user) {
       return res.status(404).json({ error: "Usuário não encontrado." });
     }
-    // Remove decks first, then user
+    // Remove decks first, then user (versoes antes: FKs ficam desligadas)
+    req.db.prepare("DELETE FROM deck_versions WHERE deck_id IN (SELECT id FROM community_decks WHERE user_id = ?)").run(userId);
     req.db.prepare("DELETE FROM community_decks WHERE user_id = ?").run(userId);
     req.db.prepare("DELETE FROM users WHERE id = ?").run(userId);
     res.json({ message: `Usuário "${user.username}" e seus decks foram removidos.` });
@@ -148,6 +149,7 @@ router.delete("/decks/:id", requireAdmin, (req, res) => {
     if (!deck) {
       return res.status(404).json({ error: "Deck não encontrado." });
     }
+    req.db.prepare("DELETE FROM deck_versions WHERE deck_id = ?").run(deckId);
     req.db.prepare("DELETE FROM community_decks WHERE id = ?").run(deckId);
     res.json({ message: `Deck "${deck.name}" removido.` });
   } catch (err) {

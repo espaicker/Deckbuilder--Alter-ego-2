@@ -321,6 +321,18 @@ function CardManager({ cards, meta, onReload, flash }) {
   const [filter, setFilter] = useState("");
   const [filterType, setFilterType] = useState("Todos");
   const [filterSubtype, setFilterSubtype] = useState("Todos");
+  const [filterVisibility, setFilterVisibility] = useState("todas"); // todas | visiveis | ocultas
+
+  // Oculta/mostra a carta para usuarios comuns. Nao exclui nada.
+  async function handleToggleHidden(card) {
+    const hide = !card.hidden;
+    if (hide && !confirm(`Ocultar "${card.name}" para os usuários? Ela continua guardada e só você (admin) vai vê-la. Decks já publicados com ela deixam de mostrá-la.`)) return;
+    try {
+      const data = await adminReq("PATCH", `/cards/${encodeURIComponent(card.id)}/visibility`, { hidden: hide });
+      flash(data.message);
+      onReload();
+    } catch (err) { flash(err.message); }
+  }
 
   async function handleDelete(id, name) {
     if (!confirm(`Remover carta "${name}"? Isso altera o JSON de cartas.`)) return;
@@ -349,10 +361,13 @@ function CardManager({ cards, meta, onReload, flash }) {
   const filteredCards = cards.filter((c) => {
     if (filterType !== "Todos" && c.type !== filterType) return false;
     if (filterSubtype !== "Todos" && c.subtype !== filterSubtype) return false;
+    if (filterVisibility === "ocultas" && c.hidden !== true) return false;
+    if (filterVisibility === "visiveis" && c.hidden === true) return false;
     if (filter && !c.name.toLowerCase().includes(filter.toLowerCase()) && !c.id.toLowerCase().includes(filter.toLowerCase())) return false;
     return true;
   });
 
+  const hiddenCount = cards.filter((c) => c.hidden === true).length;
   const prefixCounts = countByPrefix(cards);
   const currentSubtypes = (filterType !== "Todos" && meta) ? (meta.types[filterType]?.subtypes || []) : [];
 
@@ -372,7 +387,9 @@ function CardManager({ cards, meta, onReload, flash }) {
   return (
     <div className="ab-admin-table-wrap">
       <div className="ab-admin-cards-header">
-        <h3 className="ab-sidebar-group-title">Cartas ({cards.length})</h3>
+        <h3 className="ab-sidebar-group-title">
+          Cartas ({cards.length}){hiddenCount > 0 ? ` · ${hiddenCount} oculta${hiddenCount === 1 ? "" : "s"}` : ""}
+        </h3>
         <div style={{ display: "flex", gap: "8px" }}>
           <button className="ab-btn ab-btn-ghost" onClick={() => printFullCollectionPdf(cards, meta?.colors, flash)}>Imprimir coleção (proxies)</button>
           <button className="ab-btn ab-btn-primary" onClick={handleNewCard}>+ Nova Carta</button>
@@ -390,6 +407,16 @@ function CardManager({ cards, meta, onReload, flash }) {
             {currentSubtypes.map((st) => <option key={st} value={st}>{st}</option>)}
           </select>
         )}
+        <select
+          className="ab-input ab-select"
+          aria-label="Filtrar por visibilidade"
+          value={filterVisibility}
+          onChange={(e) => setFilterVisibility(e.target.value)}
+        >
+          <option value="todas">Visíveis e ocultas</option>
+          <option value="visiveis">Só visíveis</option>
+          <option value="ocultas">Só ocultas</option>
+        </select>
       </div>
       <div className="ab-admin-cards-counts" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "12px", fontSize: "12px" }}>
         {Object.entries(prefixCounts).map(([key, cnt]) => (
@@ -402,15 +429,25 @@ function CardManager({ cards, meta, onReload, flash }) {
         </thead>
         <tbody>
           {filteredCards.map((c) => (
-            <tr key={c.id}>
+            <tr key={c.id} className={c.hidden ? "ab-admin-row-hidden" : undefined}>
               <td><code>{c.id}</code></td>
-              <td>{c.name}</td>
+              <td>
+                {c.name}
+                {c.hidden && <span className="ab-hidden-badge" title="Só o administrador vê esta carta">Oculta</span>}
+              </td>
               <td>{c.type}</td>
               <td>{c.subtype || "—"}</td>
               <td>{c.colors.join(", ")}</td>
               <td>{c.cost ?? "—"}</td>
               <td>
                 <button className="ab-btn ab-btn-ghost ab-btn-sm" onClick={() => handleEdit(c)}>Editar</button>
+                <button
+                  className="ab-btn ab-btn-ghost ab-btn-sm"
+                  onClick={() => handleToggleHidden(c)}
+                  aria-label={c.hidden ? `Mostrar ${c.name} para os usuários` : `Ocultar ${c.name} dos usuários`}
+                >
+                  {c.hidden ? "Mostrar" : "Ocultar"}
+                </button>
                 <button className="ab-btn ab-btn-ghost ab-btn-sm ab-btn-danger" onClick={() => handleDelete(c.id, c.name)}>Remover</button>
               </td>
             </tr>
@@ -440,6 +477,7 @@ function CardForm({ meta, card, onClose, onSaved, flash, allCards }) {
   const [cost, setCost] = useState(card?.cost ?? 0);
   const [effect, setEffect] = useState(card?.effect || "");
   const [keywords, setKeywords] = useState(card?.keywords || []);
+  const [hidden, setHidden] = useState(card?.hidden === true);
   const [ataque, setAtaque] = useState(card?.attributes?.ataque ?? "");
   const [defesa, setDefesa] = useState(card?.attributes?.defesa ?? "");
   const [vida, setVida] = useState(card?.attributes?.vida ?? "");
@@ -532,6 +570,7 @@ function CardForm({ meta, card, onClose, onSaved, flash, allCards }) {
       attributes,
       effect: effect.trim() || null,
       keywords,
+      hidden,
     };
 
     try {
@@ -568,6 +607,14 @@ function CardForm({ meta, card, onClose, onSaved, flash, allCards }) {
             <input className="ab-input" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Nome da carta" />
           </label>
         </div>
+
+        <label className="ab-card-form-hidden">
+          <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />
+          <span>
+            <strong>Ocultar dos usuários</strong>
+            <small>A carta fica guardada, mas só o administrador a vê. Útil para cartas ainda não lançadas ou em revisão.</small>
+          </span>
+        </label>
 
         <div className="ab-card-form-section">
           <span className="ab-auth-label">Imagem da carta</span>

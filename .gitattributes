@@ -1,0 +1,2 @@
+# Arquivos .bat precisam de quebra de linha do Windows (CRLF) para o goto funcionar.
+*.bat text eol=crlf

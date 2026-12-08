@@ -1253,7 +1253,7 @@
     },
     {
       "id": "REE-0009",
-      "name": "Silenciar",
+      "name": "Silencio",
       "type": "Reação",
       "subtype": "especial",
       "colors": [
@@ -1390,12 +1390,12 @@
       "attributes": {
         "defesa": 2
       },
-      "effect": null,
+      "effect": "Ao anexar, a sua próxima carta Ofensiva jogada \nda mão terá o seu custo de DROP reduzido em 3.",
       "keywords": []
     },
     {
       "id": "ACO-0020",
-      "name": "Reflexo Afiado",
+      "name": "Reforço perene",
       "type": "Ação",
       "subtype": "ofensiva",
       "colors": [
@@ -1438,7 +1438,7 @@
     },
     {
       "id": "REA-0011",
-      "name": "Pagar com Sangue",
+      "name": "A qualquer custo",
       "type": "Reação",
       "subtype": "auxiliar",
       "colors": [
@@ -1490,7 +1490,7 @@
     },
     {
       "id": "REE-0012",
-      "name": "Roubar Recursos",
+      "name": "Pesquisa suspensa",
       "type": "Reação",
       "subtype": "especial",
       "colors": [
@@ -1503,7 +1503,7 @@
     },
     {
       "id": "ACO-0021",
-      "name": "Colisão",
+      "name": "Imprevisto",
       "type": "Ação",
       "subtype": "ofensiva",
       "colors": [
@@ -1528,12 +1528,12 @@
       "attributes": {
         "ataque": 2
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nNo final do ataque, o jogador alvo descartará\numa carta da própria mão.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nNo final do ataque, o jogador alvo descartará uma carta da própria mão.",
       "keywords": []
     },
     {
       "id": "REE-0013",
-      "name": "Cataclisma",
+      "name": "Dilúvio",
       "type": "Reação",
       "subtype": "especial",
       "colors": [
@@ -1665,7 +1665,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Exumar (Se esta carta foi descartada do topo \ndo seu próprio deck pelos seus efeitos ou pela \nsua habilidade, jogue-a sem pagar o seu custo.)\n\nColoque esta carta no seu campo.\n\nDesative esta carta e 1 DROP: Coloque uma carta\ndo seu descarte no topo do seu próprio deck.",
+      "effect": "Exumar (Se esta carta foi descartada do topo do seu próprio deck pelos seus efeitos ou pela sua habilidade, jogue-a sem pagar o seu custo.)\n\nColoque esta carta no seu campo.\n\nEm qualquer turno, desative esta carta e 1 DROP: Descarte uma carta do topo do seu próprio \ndeck, em seguida, Coloque uma carta do seu descarte no topo do seu próprio deck.",
       "keywords": [
         "Exumar"
       ]
@@ -1684,6 +1684,19 @@
       "keywords": [
         "Reativar"
       ]
+    },
+    {
+      "id": "TAS-0010",
+      "name": "Descarte de Amostras",
+      "type": "Tática",
+      "subtype": "superior",
+      "colors": [
+        "Roxo"
+      ],
+      "cost": 2,
+      "attributes": {},
+      "effect": "Durante o seu turno, desative esta carta e 1 DROP: \nUm jogador descartará uma carta do topo do \npróprio deck,",
+      "keywords": []
     }
   ]
 }

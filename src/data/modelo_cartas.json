@@ -482,7 +482,7 @@
     {
       "id": "ACD-0003",
       "name": "Voltagem Absoluta",
-      "type": "Ação",
+      "type": "Reação",
       "subtype": "defensiva",
       "colors": [
         "Azul"
@@ -686,7 +686,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Reforçar 1 (Ao anexar, uma outra carta \nalvo anexada ao seu Alter Ego ganhará X \nPontos adicionais em seu respectivo\n Atributo. Sendo X o nível de Reforçar.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo anexar, compre uma carta, em seguida,\ndescarte uma carta da sua mão.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, compre uma carta, em seguida,\ndescarte uma carta da sua mão. Reforçar 1 \n(Quando esta carta é anexada, uma outra carta \nalvo anexada ao seu Alter Ego ganhará X Pontos \nadicionais em seu respectivo Atributo. Sendo X \no nível de Reforçar.)",
       "keywords": []
     },
     {
@@ -748,7 +748,7 @@
     {
       "id": "ACD-0011",
       "name": "Olhos de Tigre",
-      "type": "Ação",
+      "type": "Reação",
       "subtype": "defensiva",
       "colors": [
         "Verde"
@@ -828,7 +828,7 @@
       ],
       "cost": 2,
       "attributes": {
-        "ataque": 1
+        "ataque": 0
       },
       "effect": "Ao atacar, durante este turno, se o seu Alter Ego estava desativado e foi Ativado pelos seus efeitos ou pela sua habilidade, Disparo Sequenciado ganha 3 Pontos de Dano adicionais.",
       "keywords": []
@@ -1072,19 +1072,6 @@
       "keywords": [
         "Exumar"
       ]
-    },
-    {
-      "id": "ACE-0004",
-      "name": "Sabotar",
-      "type": "Ação",
-      "subtype": "especial",
-      "colors": [
-        "Roxo"
-      ],
-      "cost": 3,
-      "attributes": {},
-      "effect": "O oponente alvo descartará uma carta da mão. Se fizer isso, ele descartará uma carta do topo do próprio deck.",
-      "keywords": []
     },
     {
       "id": "82",
@@ -1465,7 +1452,7 @@
     {
       "id": "ACE-0006",
       "name": "Sifão de Vida",
-      "type": "Ação",
+      "type": "Reação",
       "subtype": "especial",
       "colors": [
         "Roxo"
@@ -1473,19 +1460,6 @@
       "cost": 6,
       "attributes": {},
       "effect": "Some a quantidade de cartas no seu descarte \ncom a quantidade de cartas no descarte de um \noutro jogador alvo. Para cada cinco cartas, o \nAlter Ego alvo perderá 1 Ponto de Vida e o seu \nAlter Ego ganhará 1 Ponto de Vida.",
-      "keywords": []
-    },
-    {
-      "id": "TAB-0005",
-      "name": "Desgaste Constante",
-      "type": "Tática",
-      "subtype": "básico",
-      "colors": [
-        "Roxo"
-      ],
-      "cost": 2,
-      "attributes": {},
-      "effect": "Em todos turnos, Desative esta carta e 1 DROP: \nA carta alvo anexada a um Alter Ego perderá \n1 Ponto em seu respectivo Atributo até o\nfinal do combate.",
       "keywords": []
     },
     {
@@ -1578,7 +1552,7 @@
       "id": "ACO-0024",
       "name": "Troca Equivalente",
       "type": "Ação",
-      "subtype": "defensiva",
+      "subtype": "ofensiva",
       "colors": [
         "Roxo"
       ],

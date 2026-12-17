@@ -270,7 +270,7 @@
       "id": "REA-0001",
       "name": "Solução Corrosiva",
       "type": "Reação",
-      "subtype": "auxiliar",
+      "subtype": "especial",
       "colors": [
         "Vermelho"
       ],
@@ -558,7 +558,7 @@
       "id": "REE-0004",
       "name": "Troca Instantânea",
       "type": "Reação",
-      "subtype": "especial",
+      "subtype": "auxiliar",
       "colors": [
         "Azul"
       ],
@@ -978,16 +978,14 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Desative esta carta: Reativar. (Ative uma carta que esteja desativada no seu campo.)",
-      "keywords": [
-        "Reativar"
-      ]
+      "effect": "Em qualquer turno, desative esta carta: Ative uma carta que esteja em seu campo, exceto \npor Serenidade do Predador.",
+      "keywords": []
     },
     {
       "id": "REE-0005",
       "name": "Relembrar",
       "type": "Reação",
-      "subtype": "especial",
+      "subtype": "auxiliar",
       "colors": [
         "Amarelo"
       ],
@@ -1390,7 +1388,7 @@
       ],
       "cost": 2,
       "attributes": {
-        "defesa": 1
+        "ataque": 1
       },
       "effect": "Anexe esta carta ao seu Alter Ego.\n\nEsta carta não desanexa no final do ataque, ao \ninvés disso, desanexa no final do seu turno.",
       "keywords": []

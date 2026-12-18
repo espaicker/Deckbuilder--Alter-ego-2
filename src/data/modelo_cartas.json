@@ -347,7 +347,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Ao atacar, a Ação - Defensiva anexada ao Alter Ego alvo perderá 2 Pontos de Resistência.",
+      "effect": "Ao atacar, a Ação - Defensiva anexada ao\nAlter Ego de um oponente perderá 2 Pontos \nde Resistência.",
       "keywords": []
     },
     {
@@ -470,7 +470,7 @@
       "id": "REA-0005",
       "name": "Dissipação",
       "type": "Reação",
-      "subtype": "auxiliar",
+      "subtype": "especial",
       "colors": [
         "Azul"
       ],
@@ -882,7 +882,7 @@
     },
     {
       "id": "ACO-0015",
-      "name": "Armadinha Desencadeada",
+      "name": "Armadilha Desencadeada",
       "type": "Ação",
       "subtype": "ofensiva",
       "colors": [
@@ -970,7 +970,7 @@
     },
     {
       "id": "TAS-0005",
-      "name": "Serenidade do Caçador",
+      "name": "Serenidade do Predador",
       "type": "Tática",
       "subtype": "superior",
       "colors": [
@@ -1013,7 +1013,7 @@
     },
     {
       "id": "ACA-0004",
-      "name": "Manifestar Mistério",
+      "name": "Manifestar o Mistério",
       "type": "Ação",
       "subtype": "auxiliar",
       "colors": [
@@ -1028,7 +1028,7 @@
     },
     {
       "id": "ACO-0016",
-      "name": "Adentra o Oculto",
+      "name": "Adentrar o Oculto",
       "type": "Ação",
       "subtype": "ofensiva",
       "colors": [
@@ -1038,7 +1038,7 @@
       "attributes": {
         "ataque": 3
       },
-      "effect": "Transpor, ao atacar, descarte uma carta do topo do seu próprio deck.",
+      "effect": "Transpor (O custo desta carta poderá ser\npago por qualquer cor de DROP.)\n\nAnexe esta carta ao seu Alter Ego.\nAo atacar, descarte uma carta do topo do seu próprio deck.",
       "keywords": [
         "Transpor"
       ]
@@ -1138,7 +1138,7 @@
     },
     {
       "id": "AE-0005",
-      "name": "Dra.Nebula",
+      "name": "Dra. Nebula",
       "type": "Alter Ego",
       "subtype": null,
       "colors": [
@@ -1184,7 +1184,7 @@
     },
     {
       "id": "ACD-0015",
-      "name": "Rompe Defesas",
+      "name": "Rompe Defesa",
       "type": "Ação",
       "subtype": "defensiva",
       "colors": [
@@ -1225,7 +1225,7 @@
     },
     {
       "id": "REE-0008",
-      "name": "Punir Ganancia",
+      "name": "Punir Ganância",
       "type": "Reação",
       "subtype": "especial",
       "colors": [
@@ -1238,7 +1238,7 @@
     },
     {
       "id": "REE-0009",
-      "name": "Silencio",
+      "name": "Silêncio",
       "type": "Reação",
       "subtype": "especial",
       "colors": [
@@ -1302,12 +1302,12 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, para cada quatro cartas em seu \ndescarte, Trilha de Expedição ganhará 1 \nPonto de Resistência adicional.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, para cada quatro cartas em seu \ndescarte, Força Verde ganhará 1 \nPonto de Resistência adicional.",
       "keywords": []
     },
     {
       "id": "RED-0003",
-      "name": "Espreita Ofidica",
+      "name": "Espreita Ofídica",
       "type": "Reação",
       "subtype": "defensiva",
       "colors": [
@@ -1365,7 +1365,7 @@
     },
     {
       "id": "ACD-0018",
-      "name": "Torre Belica",
+      "name": "Torre Bélica",
       "type": "Ação",
       "subtype": "defensiva",
       "colors": [
@@ -1403,7 +1403,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Desative esta carta e 1 DROP: Ative 2 DROPs \nque estejam Desativados em seu campo.",
+      "effect": "Em qualquer turno, desative esta carta e 1 DROP: \nAtive 2 DROPs que estejam no seu campo.",
       "keywords": []
     },
     {
@@ -1416,7 +1416,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Transpor\n\nRevela as quatro cartas do topo do seu próprio \ndeck. Escolha uma carta revelada, em seguida, \njogue-a com o seu custo de DROP reduzido em 2. \nEmbaralhe as demais cartas no seu próprio deck,",
+      "effect": "Transpor (O custo desta carta poderá ser\npago por qualquer cor de DROP.)\n\nRevela as quatro cartas do topo do seu próprio \ndeck. Escolha uma carta revelada, em seguida, \nvocê poderá jogá-la com o seu custo de DROP \nreduzido em 2. Embaralhe as demais cartas no \nseu próprio deck.",
       "keywords": [
         "Transpor"
       ]
@@ -1444,7 +1444,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Coloque uma carta alvo de custo 3 ou menor do seu \ndescarte na sua mão, exceto por Seguunda Chance",
+      "effect": "Coloque uma carta alvo de custo 3 ou menor do seu \ndescarte na sua mão, exceto por Segunda Chance",
       "keywords": []
     },
     {
@@ -1580,7 +1580,7 @@
     },
     {
       "id": "ACD-0020",
-      "name": "Cerimonia Fúnebre",
+      "name": "Cerimônia Fúnebre",
       "type": "Ação",
       "subtype": "defensiva",
       "colors": [
@@ -1614,7 +1614,7 @@
     },
     {
       "id": "ACE-0007",
-      "name": "Buscar Oculto",
+      "name": "Busca Oculta",
       "type": "Ação",
       "subtype": "especial",
       "colors": [
@@ -1652,7 +1652,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Coloque esta carta em seu campo.\n\nAo entrar em campo, Reativar (Ative uma \ncarta que esteja Desativada no seu campo.)\n\nDesative esta carta e 2 DROPSs: Ative o \nseu Alter Ego.",
+      "effect": "Coloque esta carta em seu campo.\n\nAo entrar em campo, Reativar (Ative uma \ncarta que esteja Desativada no seu campo.)\n\nDesative esta carta e 2 DROPS: Ative o \nseu Alter Ego.",
       "keywords": [
         "Reativar"
       ]

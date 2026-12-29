@@ -391,7 +391,7 @@ test("package.json (3.16): mesmas dependencias de hoje, banco via sql.js e nenhu
     "bcryptjs", "cors", "express", "express-rate-limit", "jsonwebtoken", "multer",
     "react", "react-dom", "react-router-dom", "sharp", "sql.js",
   ]);
-  assert.deepEqual(Object.keys(pkg.devDependencies || {}).sort(), ["@vitejs/plugin-react", "vite"]);
+  assert.deepEqual(Object.keys(pkg.devDependencies || {}).sort(), ["@vitejs/plugin-react", "adm-zip", "pdfjs-dist", "vite"]);
   const all = { ...pkg.dependencies, ...pkg.devDependencies, ...pkg.optionalDependencies };
   for (const native of ["better-sqlite3", "sqlite3", "sqlite", "pg", "mysql", "mysql2", "@libsql/client", "libsql"]) {
     assert.ok(!(native in all), `dependencia de banco nativa/externa encontrada: ${native}`);

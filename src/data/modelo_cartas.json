@@ -76,11 +76,11 @@
       ],
       "cost": null,
       "attributes": {
-        "vida": 38,
+        "vida": 40,
         "ataque": 5,
         "defesa": 0
       },
-      "effect": "Uma vez durante o turno, Desative 1 DROP: O Alter Ego de cada oponente perderá 1 Ponto de Vida.\n\nUma vez durante o seu turno, se um ou mais oponentes perderam 1 ou mais Pontos de Vida pelos seus efeitos ou pela sua habilidade, você poderá descartar duas cartas do topo do seu próprio deck e jogar uma das cartas descartadas pagando o seu custo.",
+      "effect": "Uma vez no turno, Desative 1 DROP: O Alter Ego de cada oponente perderá 1 Ponto de Vida.\n\nUma vez durante o turno, se o Alter Ego de um ou mais oponentes perderam 1 ou mais Pontos de Vida pelos seus efeitos ou pela sua habilidade, você poderá descartar duas cartas do topo do seu próprio deck e jogar uma das cartas descartadas pagando o seu custo até o final do turno.",
       "keywords": []
     },
     {
@@ -93,7 +93,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Improvisar (Se esta carta estiver no seu descarte, você poderá pagar o seu custo. Se fizer isso, realize o efeito desta carta. Em seguida, coloque-a no fundo do seu próprio deck.)\n\nComo custo adicional, o seu Alter Ego perderá 2 Pontos de Vida: Compre duas cartas.",
+      "effect": "Improvisar (Se esta carta estiver no seu descarte, você poderá pagar o seu custo. Se fizer isso, realize o efeito desta carta, em seguida, coloque-a no fundo do seu próprio deck.)\n\nComo custo adicional, o seu Alter Ego perderá 2 Pontos de Vida: Compre duas cartas.",
       "keywords": [
         "Improvisar"
       ]
@@ -108,7 +108,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "O Alter Ego alvo perderá 2 Pontos de Vida.",
+      "effect": "O Alter Ego de um oponente perderá 2 Pontos de Vida.",
       "keywords": []
     },
     {
@@ -123,7 +123,7 @@
       "attributes": {
         "ataque": 2
       },
-      "effect": null,
+      "effect": "Anexe esta carta ao seu Alter Ego.",
       "keywords": []
     },
     {
@@ -138,7 +138,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Ao anexar, o Alter Ego alvo perderá 1 Ponto de Vida.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, o Alter Ego de um jogador perderá 1 Ponto de Vida.",
       "keywords": []
     },
     {
@@ -151,7 +151,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Coloque esta carta em seu campo.\n\nAo ser destruído, o Alter Ego alvo perderá 1 Ponto de Vida.\n\nDesative esta carta e 1 DROP: O Alter Ego de cada oponente perderá 1 Ponto de Vida.",
+      "effect": "Coloque esta carta em seu campo.\n\nAo ser destruído, o Alter Ego de um jogador perderá 1 Ponto de Vida.\n\nDurante o seu turno, desative esta carta e 1 DROP: O Alter Ego de cada oponente perderá 1 Ponto de Vida.",
       "keywords": []
     },
     {
@@ -164,7 +164,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Coloque esta carta em seu campo.\n\nDesative esta carta e 1 DROP: Até o final do próximo Combate, o seu Alter Ego ganhará 1 Ponto de Dano base.",
+      "effect": "Coloque esta carta em seu campo.\n\nDurante o seu turno, Desative esta carta e 1 DROP: Até o final do seu próximo Combate, o seu Alter Ego ganhará 1 Ponto de Dano base.",
       "keywords": []
     },
     {
@@ -182,7 +182,7 @@
         "ataque": 4,
         "defesa": 1
       },
-      "effect": "Todos os turnos, Desative 1 DROP: Retorne três cartas do seu descarte para o fundo do seu próprio deck. Se fizer isso, uma carta anexada a Fenrir ganhará 1 Ponto adicional em seu respectivo Atributo.\n\nToda vez que uma carta anexada ganhar 1 ou mais Pontos adicionais em seu respectivo Atributo pelos seus efeitos ou pela sua habilidade, Fenrir ganhará 1 Ponto de Vida.",
+      "effect": "Uma vez no turno, Desative 1 DROP: Uma carta anexada a Fenrir ganhará 2 Pontos adicionais em seu respectivo Atributo.\n\nToda vez que uma carta anexada a este Alter Ego ganhar 1 ou mais Pontos adicionais em seu respectivo Atributo pelos seus efeitos ou pela sua habilidade, Fenrir ganhará 1 Ponto de Vida.",
       "keywords": []
     },
     {
@@ -200,7 +200,7 @@
         "ataque": 3,
         "defesa": 1
       },
-      "effect": "Ao atacar, Desative 2 DROPs: Compre uma carta.\n\nToda vez que você comprar uma ou mais cartas pelos seus efeitos ou pela sua habilidade, o Alter Ego alvo perderá 1 Ponto de Vida.",
+      "effect": "Ao atacar, uma vez durante o seu turno, Desative 2 DROPs: Compre uma carta.\n\nToda vez que você comprar uma ou mais cartas pelos seus efeitos ou pela sua habilidade, o Alter Ego de um oponente perderá 1 Ponto de Vida.",
       "keywords": []
     },
     {
@@ -218,7 +218,7 @@
         "ataque": 3,
         "defesa": 1
       },
-      "effect": "Ao atacar, desative 2 DROPs: Você poderá retornar uma carta anexada ao seu Alter Ego para a sua mão. Se fizer isso, compre uma carta.\n\nToda vez que uma carta anexada a Kimera for retornada para a sua mão pelos seus efeitos ou pela sua habilidade, Ative Kimera.",
+      "effect": "Ao atacar, uma vez durante o seu turno, Desative 2 DROPs: Você poderá retornar uma carta anexada a este Alter Ego para a sua mão. Se fizer isso, compre uma carta.\n\nToda vez que uma carta anexada a este Alter Ego for retornada para a sua mão pelos seus efeitos ou pela sua habilidade, Ative Kimera.",
       "keywords": []
     },
     {
@@ -233,7 +233,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Enquanto estiver anexado, até o final desse turno, toda vez que um ou mais oponentes perderem 1 ou mais Pontos de Vida pelos seus efeitos ou pela sua habilidade, Parasita Voraz ganha 1 Ponto de Dano adicional.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nEnquanto estiver anexado, até o final deste turno, toda vez que o Alter Ego um ou mais oponentes perderem 1 ou mais Pontos de Vida pelos seus efeitos ou pela sua habilidade, Parasita Voraz ganhará 1 Ponto de Dano adicional.",
       "keywords": []
     },
     {
@@ -248,7 +248,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Ao ser destruído, o Alter Ego alvo perderá 2 Pontos de Vida.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo ser destruído, o Alter Ego de um oponente perderá 2 Pontos de Vida.",
       "keywords": []
     },
     {
@@ -261,7 +261,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Improvisar (Se esta carta estiver no seu descarte, você poderá pagar o seu custo. Se fizer isso, realize o efeito desta carta. Em seguida, coloque-a no fundo do seu próprio deck.)\n\nA Defensiva alvo anexada a um Alter Ego perderá 3 Pontos de Resistência.",
+      "effect": "Improvisar (Se esta carta estiver no seu descarte, você poderá pagar o seu custo. Se fizer isso, realize o efeito desta carta, em seguida, coloque-a no fundo do seu próprio deck.)\n\nA Defensiva anexada ao Alter Ego de um jogador perderá 3 Pontos de Resistência.",
       "keywords": [
         "Improvisar"
       ]
@@ -276,7 +276,7 @@
       ],
       "cost": 0,
       "attributes": {},
-      "effect": "A Defensiva alvo anexada a um Alter Ego perderá 1 Ponto de Resistência.",
+      "effect": "A Defensiva anexada ao Alter Ego de um jogador perderá 1 Ponto de Resistência.",
       "keywords": []
     },
     {
@@ -289,7 +289,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "O Alter Ego alvo perderá 1 Ponto de Vida, em seguida, destrua a Tática - Básica alvo em campo.",
+      "effect": "O Alter Ego de um oponente perderá 1 Ponto de Vida. Se fizer isso, destrua a Tática - Básica em campo.",
       "keywords": []
     },
     {
@@ -302,7 +302,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Improvisar (Se esta carta estiver no seu descarte, você poderá pagar o seu custo. Se fizer isso, realize o efeito desta carta. Em seguida, coloque-a no fundo do seu próprio deck.)\n\nO Alter Ego alvo perderá 1 Ponto de Vida.",
+      "effect": "Improvisar (Se esta carta estiver no seu descarte, você poderá pagar o seu custo. Se fizer isso, realize o efeito desta carta, em seguida, coloque-a no fundo do seu próprio deck.)\n\nO Alter Ego de um jogador perderá 1 Ponto de Vida.",
       "keywords": [
         "Improvisar"
       ]
@@ -317,7 +317,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Toda vez que um oponente comprar uma ou mais cartas, o seu respectivo Alter Ego perderá 1 Ponto de Vida.",
+      "effect": "Coloque esta carta em seu campo.\n\nToda vez que um oponente comprar uma ou mais cartas, o seu respectivo Alter Ego perderá 1 Ponto de Vida.",
       "keywords": []
     },
     {
@@ -330,7 +330,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nSome a quantidade de cartas em sua mão com a quantidade de cartas na mão de um oponente alvo. Para cada três cartas, o Alter Ego alvo perderá 1 Ponto de Vida.",
+      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nSome a quantidade de cartas em sua mão com a quantidade de cartas na mão de um outro jogador. Para cada três cartas, o Alter Ego de um oponente perderá 1 Ponto de Vida.",
       "keywords": [
         "Transpor"
       ]
@@ -347,7 +347,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Ao atacar, a Ação - Defensiva anexada ao\nAlter Ego de um oponente perderá 2 Pontos \nde Resistência.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo atacar, a Ação - Defensiva anexada ao Alter Ego de um oponente perderá 2 Pontos de Resistência.",
       "keywords": []
     },
     {
@@ -362,7 +362,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Ao anexar, compre uma carta.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, compre uma carta.",
       "keywords": []
     },
     {
@@ -377,7 +377,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Ao anexar, Premeditar 2 (Compre X cartas, em seguida, coloque X cartas da sua mão no topo ou no fundo do seu deck em qualquer ordem, sendo X o nível de Premeditar.)",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, Premeditar 2 (Compre X cartas, em seguida, coloque X cartas da sua mão no topo ou no fundo do seu deck em qualquer ordem, sendo X o nível de Premeditar.)",
       "keywords": [
         "Premeditar"
       ]
@@ -394,7 +394,7 @@
       "attributes": {
         "ataque": 0
       },
-      "effect": "Enquanto estiver anexado, se você tiver cinco ou mais cartas na sua mão, Sobrecarga ganha 4 Pontos de Dano adicionais.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nEnquanto estiver anexado, se você tiver cinco ou mais cartas na sua mão, Sobrecarga ganhará 4 Pontos de Dano adicionais.",
       "keywords": []
     },
     {
@@ -409,7 +409,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Ao anexar, você poderá comprar uma carta.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, você poderá comprar uma carta.",
       "keywords": []
     },
     {
@@ -422,20 +422,20 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Retorne a Ação - Defensiva alvo de custo 2 ou menor anexada a um Alter Ego para a mão do seu usuário.",
+      "effect": "Retorne a Defensiva de custo 2 ou menor anexada ao Alter Ego de um jogador para a mão do seu usuário.",
       "keywords": []
     },
     {
       "id": "REA-0003",
       "name": "Resetar ao Padrão",
       "type": "Reação",
-      "subtype": "auxiliar",
+      "subtype": "especial",
       "colors": [
         "Azul"
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Coloque a carta alvo em campo ou anexada a um Alter Ego para o fundo do deck do seu usuário.",
+      "effect": "Coloque uma carta em campo ou anexada ao Alter Ego de um oponente para o fundo do deck do seu usuário.",
       "keywords": []
     },
     {
@@ -448,7 +448,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Cancele a carta alvo de custo 3 ou menor de um oponente.",
+      "effect": "Cancele a carta de custo 3 ou menor de um oponente.",
       "keywords": []
     },
     {
@@ -459,7 +459,7 @@
       "colors": [
         "Azul"
       ],
-      "cost": 1,
+      "cost": 2,
       "attributes": {},
       "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.) Coloque uma carta da sua mão no fundo do seu próprio deck. Se fizer isso, compre duas cartas.",
       "keywords": [
@@ -476,7 +476,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Coloque a Tática alvo em campo para a mão do seu usuário.",
+      "effect": "Retorne uma Tática em campo para a mão do seu usuário.",
       "keywords": []
     },
     {
@@ -491,7 +491,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Ao anexar, Premeditar 1 (Compre X cartas, em seguida, coloque X cartas da sua mão no topo ou no fundo do seu deck em qualquer ordem, sendo X o nível de Premeditar.)",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, Premeditar 1 (Compre X cartas, em seguida, coloque X cartas da sua mão no topo ou no fundo do seu deck em qualquer ordem, sendo X o nível de Premeditar.)",
       "keywords": [
         "Premeditar"
       ]
@@ -506,8 +506,10 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Ao entrar em campo, Premeditar 1.\n\nDesative esta carta e 1 DROP: Compre uma carta.",
-      "keywords": []
+      "effect": "Coloque esta carta em seu campo.\n\nAo entrar em campo, Premeditar 1.\n\nEm qualquer turno, desative esta carta e 1 DROP: Compre uma carta.",
+      "keywords": [
+        "Premeditar"
+      ]
     },
     {
       "id": "TAB-0002",
@@ -519,7 +521,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Desative esta carta e 2 DROPs: Coloque Explosão Temporal no fundo do seu próprio deck, se fizer isso, coloque a carta alvo em campo ou anexada a um Alter Ego para o fundo do deck do seu usuário.",
+      "effect": "Coloque esta carta em seu campo.\n\nDesative esta carta e 2 DROPs: Coloque Explosão Temporal no fundo do seu próprio deck. Se fizer isso, coloque uma carta em campo ou anexada ao Alter Ego de um jogador para o fundo do deck do seu usuário.",
       "keywords": []
     },
     {
@@ -534,7 +536,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Enquanto estiver anexado, até o final desse turno, toda vez que você comprar uma ou mais cartas pelo seus efeitos ou pela sua Habilidade, Campo de Força ganhará 1 Ponto de Resistência adicional.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nEnquanto estiver anexado, até o final deste turno, toda vez que você comprar uma ou mais cartas pelo seus efeitos ou pela sua habilidade, Campo de Força ganhará 1 Ponto de Resistência adicional.",
       "keywords": []
     },
     {
@@ -549,7 +551,7 @@
       "attributes": {
         "defesa": 2
       },
-      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.) Ao anexar, retorne até uma carta alvo anexada ao seu Alter Ego para a sua mão, em seguida, retorne até uma carta alvo anexada a um Alter Ego de um oponente para a mão do seu usuário.",
+      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo anexar, retorne até uma carta anexada ao seu Alter Ego para a sua mão, em seguida, retorne até uma carta anexada ao Alter Ego de um oponente para a mão do seu usuário.",
       "keywords": [
         "Transpor"
       ]
@@ -558,13 +560,13 @@
       "id": "REE-0004",
       "name": "Troca Instantânea",
       "type": "Reação",
-      "subtype": "auxiliar",
+      "subtype": "especial",
       "colors": [
         "Azul"
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Retorne a carta alvo anexada ao seu Alter Ego para a sua mão.",
+      "effect": "Retorne uma carta anexada ao seu Alter Ego para a sua mão.",
       "keywords": []
     },
     {
@@ -577,7 +579,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "A Ação - Ofensiva alvo anexada ao seu Alter Ego ganhará 2 Pontos de Dano adicionais até o final do turno.",
+      "effect": "A Ofensiva anexada ao seu Alter Ego ganhará 2 Pontos de Dano adicionais até o final do turno.",
       "keywords": []
     },
     {
@@ -592,7 +594,7 @@
       "attributes": {
         "defesa": 2
       },
-      "effect": "Ao anexar, destrua uma Ação - Defensiva alvo de custo 2 ou menor anexada a um Alter Ego.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, destrua uma Ação - Defensiva de custo 2 ou menor anexada ao Alter Ego de um oponente.",
       "keywords": []
     },
     {
@@ -607,7 +609,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.) Ao anexar, descarte uma carta do topo do seu próprio deck, se fizer isso, coloque uma carta de custo 1 ou menor do seu descarte na sua mão.",
+      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo anexar, descarte uma carta do topo do seu próprio deck, em seguida, coloque uma carta de custo 1 ou menor do seu descarte na sua mão.",
       "keywords": [
         "Transpor"
       ]
@@ -624,7 +626,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Ao anexar, olhe as duas cartas do topo do seu próprio deck, em seguida, coloque uma na sua mão e a outra no seu descarte.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, olhe as duas cartas do topo do seu próprio deck, em seguida, coloque uma na sua mão e a outra no seu descarte.",
       "keywords": []
     },
     {
@@ -639,7 +641,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Ao atacar, o seu Alter Ego ganha Pontos de Vida equivalente aos Pontos de Dano de Beijo do Vampiro.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo atacar, o seu Alter Ego ganhará Pontos de Vida equivalentes ao Atributo de Beijo do Vampiro.",
       "keywords": []
     },
     {
@@ -654,7 +656,7 @@
       "attributes": {
         "ataque": 3
       },
-      "effect": "Ao anexar, anexe ao seu Alter Ego uma Ação - Defensiva alvo de custo 3 ou menor do seu descarte sem pagar o seu custo.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, anexe ao seu Alter Ego uma Ação - Defensiva de custo 3 ou menor do seu descarte sem pagar o seu custo.",
       "keywords": []
     },
     {
@@ -669,7 +671,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nTranspor (O custo desta carta poderá ser pago por qualquer cor de DROP.) Ao anexar, coloque uma carta Verde alvo de custo 2 ou menor do seu descarte na sua mão, exceto por Retaguarda da Matilha.",
+      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo anexar, coloque uma carta Verde de custo 2 ou menor do seu descarte na sua mão, exceto por Retaguarda da Matilha.",
       "keywords": [
         "Transpor"
       ]
@@ -686,7 +688,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, compre uma carta, em seguida,\ndescarte uma carta da sua mão. Reforçar 1 \n(Quando esta carta é anexada, uma outra carta \nalvo anexada ao seu Alter Ego ganhará X Pontos \nadicionais em seu respectivo Atributo. Sendo X \no nível de Reforçar.)",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, compre uma carta, em seguida, descarte uma carta da sua mão. Reforçar 1 (Quando esta carta é anexada, uma outra carta anexada ao seu Alter Ego ganhará X Pontos adicionais em seu respectivo Atributo. Sendo X o nível de Reforçar.)",
       "keywords": []
     },
     {
@@ -701,7 +703,7 @@
       "attributes": {
         "defesa": 3
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, anexe ao seu Alter Ego uma Ação - Ofensiva alvo de custo 2 ou menor do seu descarte sem pagar o seu custo.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, anexe ao seu Alter Ego uma Ação - Ofensiva de custo 3 ou menor do seu descarte sem pagar o seu custo.",
       "keywords": []
     },
     {
@@ -716,20 +718,20 @@
       "attributes": {
         "defesa": 2
       },
-      "effect": "Ao anexar, você poderá descartar as três cartas do topo do seu próprio deck. Se fizer isso, coloque uma carta alvo de custo 2 ou menor do seu descarte na sua mão, exceto por Ursa Maior.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, você poderá descartar as três cartas do topo do seu próprio deck. Se fizer isso, coloque uma carta de custo 2 ou menor do seu descarte na sua mão.",
       "keywords": []
     },
     {
       "id": "REA-0007",
       "name": "Naturalizar Terreno",
       "type": "Reação",
-      "subtype": "auxiliar",
+      "subtype": "especial",
       "colors": [
         "Verde"
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Descarte uma carta da sua mão. Se fizer isso, destrua uma Tática alvo em campo.",
+      "effect": "Descarte uma carta da sua mão. Se fizer isso, destrua uma Tática em campo.",
       "keywords": []
     },
     {
@@ -742,7 +744,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "A carta Verde alvo anexada ao seu Alter Ego ganhará 2 Pontos adicionais em seu respectivo Atributo até o final desse turno.",
+      "effect": "A carta Verde anexada ao seu Alter Ego ganhará 2 Pontos adicionais em seu respectivo Atributo.",
       "keywords": []
     },
     {
@@ -772,7 +774,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, Reforçar 2 (Quando esta carta é \nanexada, uma outra carta alvo anexada \nao seu Alter Ego ganhará X Pontos \nadicionais em seu respectivo Atributo. \nSendo X o nível de Reforçar.)",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, Reforçar 2 (Quando esta carta é anexada, uma outra carta anexada ao seu Alter Ego ganhará X Pontos adicionais em seu respectivo Atributo. Sendo X o nível de Reforçar.)",
       "keywords": []
     },
     {
@@ -785,7 +787,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Toda vez que uma Tática deixar o campo, o seu Alter Ego ganhará 1 Ponto de Vida.\n\nDesative esta carta e 1 DROP: O seu Alter Ego Ganhará 1 Ponto de Vida.",
+      "effect": "Coloque esta carta em seu campo.\n\nToda vez que uma Tática sair de campo, o seu Alter Ego ganhará 1 Ponto de Vida.\n\nDurante o seu turno, desative esta carta e 1 DROP: O seu Alter Ego ganhará 1 Ponto de Vida.",
       "keywords": []
     },
     {
@@ -798,7 +800,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Desative esta carta e 2 DROPs: Descarte uma carta da sua mão. Se fizer isso, compre duas cartas.",
+      "effect": "Coloque esta carta em seu campo.\n\nEm qualquer turno, desative esta carta e 2 DROPs: Descarte uma carta da sua mão. Se fizer isso, compre duas cartas.",
       "keywords": []
     },
     {
@@ -813,7 +815,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Ao anexar, Reativar (Ative uma carta que esteja desativada no seu campo.)",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, Reativar ( (Ative uma carta que esteja desativada no seu campo.)",
       "keywords": [
         "Reativar"
       ]
@@ -830,7 +832,7 @@
       "attributes": {
         "ataque": 0
       },
-      "effect": "Ao atacar, durante este turno, se o seu Alter Ego estava desativado e foi Ativado pelos seus efeitos ou pela sua habilidade, Disparo Sequenciado ganha 3 Pontos de Dano adicionais.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo atacar, durante este turno, se o seu Alter Ego estava Desativado e foi Ativado pelos seus efeitos ou pela sua habilidade, Disparo Sequenciado ganhará 3 Pontos de Dano adicionais.",
       "keywords": []
     },
     {
@@ -845,7 +847,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Ao anexar, a próxima carta Amarela jogada da sua mão terá o seu custo de DROP reduzido em 2.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, a próxima carta Amarela jogada da sua mão terá o seu custo de DROP reduzido em 2, exceto por Neutralizar o Alvo.",
       "keywords": []
     },
     {
@@ -860,7 +862,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.) Ao anexar, embaralhe uma carta de custo 1 do seu descarte no seu deck. Se fizer isso, ative 1 DROP Amarelo Desativado no seu campo.",
+      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo anexar, embaralhe uma carta de custo 1 do seu descarte no seu deck. Se fizer isso, Ative 1 DROP Amarelo que esteja no seu campo.",
       "keywords": [
         "Transpor"
       ]
@@ -868,16 +870,14 @@
     {
       "id": "ACO-0014",
       "name": "Medida Restritiva",
-      "type": "Ação",
-      "subtype": "ofensiva",
+      "type": "Reação",
+      "subtype": "especial",
       "colors": [
         "Amarelo"
       ],
-      "cost": 4,
-      "attributes": {
-        "ataque": 3
-      },
-      "effect": "No final do seu ataque, Ative 1 DROP que esteja desativado no seu campo.",
+      "cost": 1,
+      "attributes": {},
+      "effect": "Desative 1 DROP em campo.",
       "keywords": []
     },
     {
@@ -892,7 +892,7 @@
       "attributes": {
         "ataque": 4
       },
-      "effect": "No final do seu ataque, Ative o seu Alter Ego.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nNo final do ataque, Ative o seu Alter Ego.",
       "keywords": []
     },
     {
@@ -907,7 +907,7 @@
       "attributes": {
         "defesa": 2
       },
-      "effect": "Ao anexar, Reativar (Ative uma carta que esteja Desativada no seu campo.)",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, Reativar (Ative uma carta que esteja no seu campo.)",
       "keywords": [
         "Reativar"
       ]
@@ -916,26 +916,26 @@
       "id": "ACA-0003",
       "name": "Otimizar Recursos",
       "type": "Ação",
-      "subtype": "auxiliar",
+      "subtype": "especial",
       "colors": [
         "Amarelo"
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Durante este turno, a sua próxima carta de Ação Amarela jogada da mão terá o seu custo de DROP reduzido em 2.",
+      "effect": "A sua próxima carta de Ação Amarela jogada da mão, terá o seu custo de DROP reduzido em 2.",
       "keywords": []
     },
     {
       "id": "ACE-0003",
       "name": "Ordem do Caçador",
       "type": "Ação",
-      "subtype": "auxiliar",
+      "subtype": "especial",
       "colors": [
         "Amarelo"
       ],
       "cost": 5,
       "attributes": {},
-      "effect": "Ative 3 cartas alvo que estejam desativadas no seu campo.",
+      "effect": "Ative 3 cartas que estejam no seu campo.",
       "keywords": []
     },
     {
@@ -950,7 +950,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.) Ao anexar, Ative 1 DROP Desativado no seu campo.",
+      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo anexar, Ative 1 DROP que esteja no seu campo.",
       "keywords": [
         "Transpor"
       ]
@@ -965,7 +965,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Desative esta carta e 1 DROP: Escolha uma Tática Desativada em campo. A Tática escolhida não ativará durante a próxima Fase de Ativação do seu usuário.",
+      "effect": "Coloque esta carta em seu campo.\n\nEm qualquer turno, Desative esta carta e 1 DROP: Escolha uma Tática Desativada em campo. A Tática escolhida não Ativará durante a próxima Fase de Ativação do seu usuário.",
       "keywords": []
     },
     {
@@ -978,7 +978,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Em qualquer turno, desative esta carta: Ative uma carta que esteja em seu campo, exceto \npor Serenidade do Predador.",
+      "effect": "Coloque esta carta em seu campo.\n\nEm qualquer turno, desative esta carta: Ative uma carta que esteja em seu campo, exceto por Serenidade do Predador.",
       "keywords": []
     },
     {
@@ -991,7 +991,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.) Embaralhe até duas cartas de custo 3 ou menor do seu descarte no seu deck. Se fizer isso, Ative 1 DROP Desativado no seu campo.",
+      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nEmbaralhe até duas cartas de custo 3 ou menor do seu descarte no seu deck. Se fizer isso, Ative 1 DROP que esteja no seu campo.",
       "keywords": [
         "Transpor"
       ]
@@ -1008,20 +1008,20 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Ao anexar, Ative 1 DROP Desativado no seu campo.",
+      "effect": "Anexe esta carta ao seu Alter Ego. Ao anexar, Ative 1 DROP no seu campo.",
       "keywords": []
     },
     {
       "id": "ACA-0004",
       "name": "Manifestar o Mistério",
-      "type": "Ação",
+      "type": "Reação",
       "subtype": "auxiliar",
       "colors": [
         "Roxo"
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.) Compre uma carta, em seguida, coloque uma carta da sua mão no topo do seu próprio deck.",
+      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nCompre uma carta. Se fizer isso, coloque uma carta da sua mão no topo do seu próprio deck.",
       "keywords": [
         "Transpor"
       ]
@@ -1053,20 +1053,20 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Escolha uma carta alvo de custo 2 ou menor em seu descarte e jogue-a sem pagar o seu custo.",
+      "effect": "Escolha uma carta de custo 2 ou menor no seu descarte exeto por Retomar e jogue-a sem pagar o seu custo.",
       "keywords": []
     },
     {
       "id": "ACA-0005",
       "name": "Veneno Carmesim",
       "type": "Ação",
-      "subtype": "auxiliar",
+      "subtype": "especial",
       "colors": [
         "Roxo"
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Exumar (Se esta carta foi descartada do topo do seu próprio deck pelos seus efeitos ou pela sua habilidade, jogue-a sem pagar o seu custo.)\n\nO seu Alter Ego ganhará 3 Pontos de Vida, em seguida, descarte uma carta do topo do seu próprio deck.",
+      "effect": "Exumar (Se esta carta foi descartada do topo do seu próprio deck pelos seus efeitos ou pela sua habilidade, jogue-a sem pagar o seu custo.)\n\nO Alter Ego de um oponente perderá 2 Pontos de Vida. Se fizer isso, o seu Alter Ego ganhará 2 Pontos de Vida.",
       "keywords": [
         "Exumar"
       ]
@@ -1151,7 +1151,7 @@
         "ataque": 2,
         "defesa": 2
       },
-      "effect": "Uma vez no turno, desative 1 DROP: Olhe a carta do topo do seu próprio deck. Você poderá mantê-la no topo ou descartá-la.\n\nEm qualquer turno, para cada 12 cartas no seu descarte, as Especiais de cada oponente terão o \nseus custos de DROP aumentados em 1.",
+      "effect": "Uma vez no turno, Desative 1 DROP: Olhe a carta do topo do seu próprio deck. Você poderá mantê-la no topo ou descartá-la.\n\nEm qualquer turno, para cada 12 cartas no seu descarte, as Especiais de cada oponente terão o seus custos de DROP aumentados em 1.",
       "keywords": []
     },
     {
@@ -1164,7 +1164,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Destrua uma carta em seu campo ou anexada\nao seu Alter Ego. Se fizer isso, destrua uma \nTática - Superior em campo.",
+      "effect": "Destrua uma carta em seu campo ou anexada ao seu Alter Ego. Se fizer isso, destrua uma Tática em campo.",
       "keywords": []
     },
     {
@@ -1179,7 +1179,7 @@
       "attributes": {
         "ataque": 4
       },
-      "effect": "Ao anexar, o seu Alter Ego perderá 2 Pontos \nde Vida.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, o seu Alter Ego perderá 2 Pontos de Vida.",
       "keywords": []
     },
     {
@@ -1194,7 +1194,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Ao anexar, a Ação - Defensiva anexada ao \nAlter Ego alvo perderá 2 pontos de resistência.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, a Ação - Defensiva anexada ao Alter Ego de um jogador perderá 2 Pontos de Resistência.",
       "keywords": []
     },
     {
@@ -1220,7 +1220,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Escolha uma carta anexada a um Alter Ego alvo. \nAquele Alter Ego perderá Pontos de Vida \nequivalente ao Atributo da carta escolhida.",
+      "effect": "Escolha uma carta anexada ao Alter Ego de um oponente. Aquele Alter Ego perderá Pontos de Vida equivalentes ao Atributo da carta escolhida.",
       "keywords": []
     },
     {
@@ -1246,7 +1246,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Cancele a habilidade do Alter Ego alvo.",
+      "effect": "Cancele a habilidade de um Alter Ego.",
       "keywords": []
     },
     {
@@ -1259,7 +1259,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Retorne uma carta alvo em campo ou anexada a\num Alter Ego para a mão do seu usuário.",
+      "effect": "Retorne uma carta em campo ou anexada ao Alter Ego de um jogador para a mão do seu usuário.",
       "keywords": []
     },
     {
@@ -1272,7 +1272,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Cancele a carta alvo. Se fizer isso, coloque \na carta cancelada no topo do deck do seu \nusuário.",
+      "effect": "Cancele a carta de um oponente. Se fizer isso, coloque a carta cancelada no topo do deck do seu usuário.",
       "keywords": []
     },
     {
@@ -1287,7 +1287,7 @@
       "attributes": {
         "ataque": 2
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo atacar, retorne uma carta alvo \nanexada a um Alter Ego para a mão \ndo seu usuário.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo atacar, retorne a Defensiva de custo 2 ou menor anexada ao Alter Ego de um jogador para a mão do seu usuário.",
       "keywords": []
     },
     {
@@ -1317,7 +1317,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Ao anexar, coloque uma Ação - Defensiva alvo \nou uma Ação - Ofensiva alvo de custo 2 ou \nmenor do seu descarte na sua mão.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, coloque uma Ação - Defensiva ou uma Ação - Ofensiva de custo 2 ou menor do seu descarte na sua mão.",
       "keywords": []
     },
     {
@@ -1330,7 +1330,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Olhes as três cartas do topo do seu próprio\ndeck, em seguida, coloque uma carta na sua \nmão e as demais cartas no seu descarte.",
+      "effect": "Olhe as três cartas do topo do seu próprio deck, em seguida, coloque uma carta na sua mão e as demais cartas no seu descarte.",
       "keywords": []
     },
     {
@@ -1343,9 +1343,9 @@
       ],
       "cost": 7,
       "attributes": {
-        "ataque": 2
+        "ataque": 1
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo atacar, anexe ao seu Alter Ego cartas do seu \ndescarte cujo a soma total dos custos seja igual \nou inferior a 7.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo atacar, anexe ao seu Alter Ego cartas do seu descarte cujo a soma total dos custos seja igual ou inferior a 8.",
       "keywords": []
     },
     {
@@ -1360,7 +1360,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Enquanto estiver anexado, até o final desse turno, \ntoda vez que uma ou mais cartas que você controla \nforem Ativadas no seu campo pelos seus efeitos ou \npela sua habilidade, Manto ganhará 1 Ponto de \nResistência adicional.",
+      "effect": "Enquanto estiver anexado, até o final deste turno, toda vez que uma ou mais cartas que estejam no seu campo forem Ativadas no seu campo pelos seus efeitos ou pela sua habilidade, Manto do Caçador ganhará 1 Ponto de Resistência adicional.",
       "keywords": []
     },
     {
@@ -1375,7 +1375,7 @@
       "attributes": {
         "defesa": 2
       },
-      "effect": "Ao anexar, a sua próxima carta Ofensiva jogada \nda mão terá o seu custo de DROP reduzido em 3.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, a sua próxima carta Ofensiva jogada da mão terá o seu custo de DROP reduzido em 3.",
       "keywords": []
     },
     {
@@ -1390,7 +1390,7 @@
       "attributes": {
         "ataque": 1
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nEsta carta não desanexa no final do ataque, ao \ninvés disso, desanexa no final do seu turno.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nEsta carta não desanexa no final do ataque, ao invés disso, desanexa no final do seu turno. O seu Alter Ego não poderá ter mais do que um Reforço Perene anexada.",
       "keywords": []
     },
     {
@@ -1403,7 +1403,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Em qualquer turno, desative esta carta e 1 DROP: \nAtive 2 DROPs que estejam no seu campo.",
+      "effect": "Coloque esta carta em seu campo.\n\nEm qualquer turno, desative esta carta e 1 DROP: Ative 2 DROPs que estejam no seu campo.",
       "keywords": []
     },
     {
@@ -1431,7 +1431,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Cancele a carta alvo de um oponente. Se fizer isso,\no seu Alter Ego perderá Pontos de Vida equivalente\nao custo da carta cancelada.",
+      "effect": "Cancele a carta de um oponente. Se fizer isso, o seu Alter Ego perderá Pontos de Vida equivalente ao custo da carta cancelada.",
       "keywords": []
     },
     {
@@ -1444,7 +1444,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Coloque uma carta alvo de custo 3 ou menor do seu \ndescarte na sua mão, exceto por Segunda Chance",
+      "effect": "Coloque uma carta de custo 3 ou menor do seu descarte na sua mão, exceto por Segunda Chance.",
       "keywords": []
     },
     {
@@ -1457,7 +1457,7 @@
       ],
       "cost": 6,
       "attributes": {},
-      "effect": "Some a quantidade de cartas no seu descarte \ncom a quantidade de cartas no descarte de um \noutro jogador alvo. Para cada cinco cartas, o \nAlter Ego alvo perderá 1 Ponto de Vida e o seu \nAlter Ego ganhará 1 Ponto de Vida.",
+      "effect": "Some a quantidade de cartas no seu descarte com a quantidade de cartas no descarte de um outro jogador. Para cada cinco cartas, um Alter Ego perderá 1 Ponto de Vida e o seu Alter Ego ganhará 1 Ponto de Vida.",
       "keywords": []
     },
     {
@@ -1500,7 +1500,7 @@
       "attributes": {
         "ataque": 2
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nNo final do ataque, o jogador alvo descartará uma carta da própria mão.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nNo final do seu ataque, um jogador descartará uma carta da própria mão.",
       "keywords": []
     },
     {
@@ -1518,7 +1518,7 @@
     },
     {
       "id": "ACO-0023",
-      "name": "Iniciais Heresias",
+      "name": "Iniciar Heresias",
       "type": "Ação",
       "subtype": "ofensiva",
       "colors": [
@@ -1528,8 +1528,10 @@
       "attributes": {
         "ataque": 0
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo atacar, durante este turno, se você descartou\nduas ou mais cartas do topo do seu próprio deck\npelos seus efeitos ou pela sua habilidade,\nIniciais Heresias ganhará 3 Pontos de Dano\nadicionais.",
-      "keywords": []
+      "effect": "Transpor (O custo desta carta poderá ser pago por qualquer cor de DROP.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo atacar, durante este turno, se você descartou duas ou mais cartas do topo do seu próprio deck pelos seus efeitos ou pela sua habilidade, Iniciar Heresias ganhará 3 Pontos de Dano adicionais.",
+      "keywords": [
+        "Transpor"
+      ]
     },
     {
       "id": "ACD-0019",
@@ -1541,24 +1543,24 @@
       ],
       "cost": 4,
       "attributes": {
-        "defesa": 3
+        "defesa": 2
       },
-      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, olhe as duas cartas do topo do \ndeck de um outro jogador. Em seguida, coloque \numa das cartas no fundo do deck do seu usuário \ne retorne a outra carta para o topo.",
+      "effect": "Anexe esta carta ao seu Alter Ego.\n\nAo anexar, olhe as duas cartas do topo do deck de um oponente. Em seguida, coloque uma das cartas no fundo do deck do seu usuário e retorne a outra carta para o topo.",
       "keywords": []
     },
     {
       "id": "ACO-0024",
       "name": "Troca Equivalente",
-      "type": "Ação",
+      "type": "Reação",
       "subtype": "ofensiva",
       "colors": [
         "Roxo"
       ],
       "cost": 3,
       "attributes": {
-        "ataque": 3
+        "ataque": 2
       },
-      "effect": "Exumar (Se esta carta foi descartada do topo \ndo seu próprio deck pelos seus efeitos ou pela \nsua habilidade, jogue-a sem pagar o seu custo.)\n\nAnexe esta carta ao seu Alter Ego.\n\nCada jogador descartará uma carta do topo \ndo próprio deck.",
+      "effect": "Exumar (Se esta carta foi descartada do topo do seu próprio deck pelos seus efeitos ou pela sua habilidade, jogue-a sem pagar o seu custo.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo anexar, cada jogador descartará uma carta do topo do próprio deck.",
       "keywords": [
         "Exumar"
       ]
@@ -1566,7 +1568,7 @@
     {
       "id": "ACA-0008",
       "name": "Compra Abissal",
-      "type": "Ação",
+      "type": "Reação",
       "subtype": "auxiliar",
       "colors": [
         "Roxo"
@@ -1581,7 +1583,7 @@
     {
       "id": "ACD-0020",
       "name": "Cerimônia Fúnebre",
-      "type": "Ação",
+      "type": "Reação",
       "subtype": "defensiva",
       "colors": [
         "Roxo"
@@ -1590,7 +1592,7 @@
       "attributes": {
         "defesa": 2
       },
-      "effect": "Exumar (Se esta carta foi descartada do topo \ndo seu próprio deck pelos seus efeitos ou pela \nsua habilidade, jogue-a sem pagar o seu custo.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo anexar, o jogador alvo descartará \numa carta do topo do próprio deck.",
+      "effect": "Exumar (Se esta carta foi descartada do topo do seu próprio deck pelos seus efeitos ou pela sua habilidade, jogue-a sem pagar o seu custo.)\n\nAnexe esta carta ao seu Alter Ego.\n\nAo anexar, um jogador descartará uma carta do topo do próprio deck.",
       "keywords": [
         "Exumar"
       ]
@@ -1607,7 +1609,7 @@
       "attributes": {
         "defesa": 1
       },
-      "effect": "Exumar (Se esta carta foi descartada do topo \ndo seu próprio deck pelos seus efeitos ou pela \nsua habilidade, jogue-a sem pagar o seu custo.)\n\nAnexe esta carta ao seu Alter Ego.\n\nEnquanto estiver anexado, até o final desse turno, \ntoda vez que você descartar uma carta do topo \ndo seu próprio deck pelos seus efeitos ou pela \nsua habilidade, Receptáculo Amaldiçoado \nganhará 1 Ponto de Resistência adicional.",
+      "effect": "Exumar (Se esta carta foi descartada do topo do seu próprio deck pelos seus efeitos ou pela sua habilidade, jogue-a sem pagar o seu custo.)\n\nAnexe esta carta ao seu Alter Ego.\n\nEnquanto estiver anexado, até o final deste turno, toda vez que você descartar uma carta do topo do seu próprio deck pelos seus efeitos ou pela sua habilidade, Receptáculo Amaldiçoado ganhará 1 Ponto de Resistência adicional.",
       "keywords": [
         "Exumar"
       ]
@@ -1622,7 +1624,7 @@
       ],
       "cost": 3,
       "attributes": {},
-      "effect": "Exumar (Se esta carta foi descartada do topo \ndo seu próprio deck pelos seus efeitos ou pela \nsua habilidade, jogue-a sem pagar o seu custo.)\n\nCompre uma carta, em seguida, o oponente \nalvo descartará uma carta do topo do \npróprio deck.",
+      "effect": "Exumar (Se esta carta foi descartada do topo do seu próprio deck pelos seus efeitos ou pela sua habilidade, jogue-a sem pagar o seu custo.)\n\nCompre uma carta, em seguida, um oponente descartará uma carta do topo do próprio deck.",
       "keywords": [
         "Exumar"
       ]
@@ -1652,7 +1654,7 @@
       ],
       "cost": 1,
       "attributes": {},
-      "effect": "Coloque esta carta em seu campo.\n\nAo entrar em campo, Reativar (Ative uma \ncarta que esteja Desativada no seu campo.)\n\nDesative esta carta e 2 DROPS: Ative o \nseu Alter Ego.",
+      "effect": "Coloque esta carta em seu campo.\n\nAo entrar em campo, Reativar (Ative uma carta que esteja no seu campo.)\n\nDurante o seu turno, desative esta carta e 2 DROPS: Ative o seu Alter Ego.",
       "keywords": [
         "Reativar"
       ]
@@ -1667,7 +1669,7 @@
       ],
       "cost": 2,
       "attributes": {},
-      "effect": "Durante o seu turno, desative esta carta e 1 DROP: \nUm jogador descartará uma carta do topo do \npróprio deck,",
+      "effect": "Coloque esta carta no seu campo.\n\nDurante o seu turno, desative esta carta e 1 DROP: Um jogador descartará uma carta do topo do próprio deck.",
       "keywords": []
     }
   ]

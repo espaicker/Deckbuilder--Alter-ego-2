@@ -19,3 +19,6 @@ server/.*.tmp
 
 # Anotacoes locais de senha (nunca versionar)
 server/Senha*.txt
+
+# Exportacao do Canva e relatorio do atualizador de cartas (arquivos grandes, so desta maquina)
+canva-export/
